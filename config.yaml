@@ -12,4 +12,37 @@ folders:
   - docs/en      # the English docs
   - docs_src     # code samples used inside the docs
 
+# A file is left out if its path contains any of these.
+# Empty files are always left out.
+leave_out:
+  - docs/en/docs/release-notes.md   # a very long list of past changes
+  - fastapi/.agents/                # notes written for AI tools
+  - _non_an                         # older-style versions of other samples
+
 data_folder: data
+
+# Turns text into numbers. It reads at most 512 tokens at a time and adds
+# 2 of its own, so our chunks can have up to 510.
+embedding_model: BAAI/bge-small-en-v1.5
+chunk_tokens: 510
+
+qdrant:
+  url: http://localhost:6333
+  collection: e0_naive
+
+# How many chunks the LLM gets to read.
+top_k: 8
+
+# Which LLM writes the answer: groq or grok (two different companies).
+#   groq: keys from console.groq.com
+#   grok: keys from console.x.ai
+llm: groq
+llm_options:
+  groq:
+    url: https://api.groq.com/openai/v1
+    model: openai/gpt-oss-120b
+    key_name: GROQ_API_KEY
+  grok:
+    url: https://api.x.ai/v1
+    model: grok-4.7
+    key_name: XAI_API_KEY

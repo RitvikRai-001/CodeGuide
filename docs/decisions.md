@@ -6,9 +6,18 @@
 - **Folders:** `fastapi`, `docs/en` and `docs_src`. Over half of the English
   docs load their code samples from `docs_src`, so we need it.
 - **File types:** `.py` is code, `.md` is docs. Other files are skipped and counted.
+- **Left out:** release notes, AI helper notes (`fastapi/.agents`), `_non_an`
+  samples and empty files. This leaves 520 files. The cost: Code Guide cannot
+  answer "when was this added?". To undo it, edit `leave_out` in `config.yaml`
+  before the golden set is frozen.
+- **E0 chunks:** whole lines, up to 510 tokens, no overlap. The model reads 512
+  and uses 2 of them itself.
+- **Citations:** the LLM only names a source number, like [S1]. Our code turns
+  it into the file and lines, so the LLM cannot make up a file name.
+- **No source, no answer:** if the LLM names no source, or one that does not
+  exist, we refuse to answer.
 
-## Open: decide before Phase 1
-1. Leave out `release-notes.md`?
-2. Leave out the AI helper notes in `fastapi/.agents`?
-3. Leave out the `_non_an` samples (older-style copies of other samples)?
-4. Leave out empty `.py` files?
+## Known limits of E0
+- A cited range covers the whole chunk, not the exact lines.
+- We check that a cited source exists. We do not check that it proves the claim.
+- Functions can be cut in half.

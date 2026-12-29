@@ -1,0 +1,22 @@
+# My golden questions. Phase 1 goal: 30 of them.
+#
+# How to add one:
+#   1. Read some FastAPI code or docs in the data folder.
+#   2. Write a question a real developer might ask.
+#   3. Write the file and the few lines that prove the answer.
+#   4. Set verified_by_me to true only after checking the lines yourself.
+#
+# Do not use Code Guide's own search to pick questions or lines.
+# That would make the test too easy for it.
+#
+# type: single_file, docs, multi_hop, issue or unanswerable
+
+- id: lookup-001
+  type: single_file
+  question: What does OAuth2PasswordBearer do when the Authorization header is missing?
+  answer: It raises a "not authenticated" error, or returns None if auto_error is False.
+  gold_spans:
+    - file_path: fastapi/security/oauth2.py
+      start_line: 536
+      end_line: 544
+  verified_by_me: false

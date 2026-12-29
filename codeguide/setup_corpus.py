@@ -24,7 +24,7 @@ def main():
     )
     print(f"Saved {saved} files to {folder}\n")
 
-    used, skipped = list_files(folder)
+    used, skipped = list_files(folder, config["leave_out"])
 
     print("Files we will use:")
     for config_folder in config["folders"]:
@@ -32,7 +32,7 @@ def main():
         counts = Counter(f["source_type"] for f in inside)
         print(f"  {config_folder:<10} code: {counts['code']:<5} docs: {counts['docs']}")
     print(f"  Total: {len(used)}")
-    print(f"\nSkipped (images, styles and so on): {len(skipped)}")
+    print(f"\nSkipped (images, empty files and the leave_out list): {len(skipped)}")
 
 
 if __name__ == "__main__":

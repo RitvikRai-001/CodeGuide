@@ -1,7 +1,7 @@
 """Small checks for Phase 0. They do not need the internet."""
 
 from codeguide.github.client import is_wanted
-from codeguide.ingest.files import get_source_type, list_files
+from codeguide.ingest.files import get_source_type, is_left_out, list_files
 
 FOLDERS = ["fastapi", "docs/en", "docs_src"]
 
@@ -23,6 +23,14 @@ def test_source_type():
 def test_list_files_reports_skipped_files(tmp_path):
     (tmp_path / "app.py").write_text("x = 1")
     (tmp_path / "logo.png").write_text("not code")
-    used, skipped = list_files(tmp_path)
+    (tmp_path / "empty.py").write_text("")
+    (tmp_path / "old_app.py").write_text("x = 1")
+    used, skipped = list_files(tmp_path, ["old_"])
     assert used == [{"file_path": "app.py", "source_type": "code"}]
-    assert skipped == ["logo.png"]
+    assert skipped == ["empty.py", "logo.png", "old_app.py"]
+
+
+def test_left_out():
+    leave_out = ["_non_an"]
+    assert is_left_out("docs_src/security/tutorial001_non_an.py", leave_out)
+    assert not is_left_out("docs_src/security/tutorial001.py", leave_out)

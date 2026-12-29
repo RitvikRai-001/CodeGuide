@@ -2,3 +2,9 @@ requests==2.34.2
 pyyaml==6.0.5
 fastmcp==4.2.12
 pytest==9.2.0
+sentence-transformers==6.3.0
+qdrant-client==1.21.0
+openai==3.76.1
+python-dotenv==1.2.5
+fastapi==0.170.2
+uvicorn==0.58.0
