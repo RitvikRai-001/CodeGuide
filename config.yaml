@@ -1,0 +1,15 @@
+# The one exact copy of FastAPI that every experiment uses.
+# Do not change the commit after we start writing golden questions.
+repo:
+  owner: fastapi
+  name: fastapi
+  tag: "0.170.2"
+  commit: 86ea601667aad411a5a55214bcd709d0b93fa099
+
+# Only these folders are saved. Everything else is ignored.
+folders:
+  - fastapi      # the library code
+  - docs/en      # the English docs
+  - docs_src     # code samples used inside the docs
+
+data_folder: data
