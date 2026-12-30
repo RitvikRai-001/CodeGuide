@@ -33,3 +33,25 @@
   because we had already looked at their search results.
 - The first 26-question score (`evals/results/E0.json`) was only a trial. It
   cannot be compared with scores on the 150 questions.
+
+## Experiments
+- E2 is compared with E0, because E1 did not win. So E2 tests two things
+  together: cutting by structure, and the header. The E1 row shows what the
+  cutting does alone.
+- E2 is decided by coverage@4k, like E1, because its chunks are smaller than
+  the ones in E0. We chose this before running it.
+- E2 chunks have at most 440 tokens instead of 510, to leave room for the header.
+- E3 is decided by recall@5. Its chunks are the same as in E2, so this score is
+  fair here. We chose this before running it.
+- Only E3 can be adopted. E3_plain and E3_bm25 are there to explain the result.
+- We wrote BM25 ourselves, because we need our own way to cut code names into
+  words. There is no stemming, and a short list of common words is skipped.
+- E4 is hybrid search plus a reranker, compared with E2. Hybrid lost alone, but
+  it puts more correct chunks in the top 20 (0.810 against 0.732), and the
+  reranker can only move up what is already there. We decided this before
+  running E4.
+- E4 and E4_small can both be adopted. If both pass, we take the faster one
+  unless the slower one also beats it. E4_dense only explains the result.
+- We rerank 20 chunks, not 50, and start with bge-reranker-base instead of the
+  larger bge-reranker-v2-m3, because this laptop has no fast graphics card set
+  up and our limit is 3 seconds.

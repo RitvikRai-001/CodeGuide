@@ -7,16 +7,54 @@ import sys
 
 from codeguide.config import load_config
 from codeguide.index import embed, qdrant_store
+from codeguide.index.bm25 import question_weights
+from codeguide.index.words import get_words
+from codeguide.retrieve.rerank import rerank
 
 
 def search(question, limit=None):
-    """Return the closest chunks. Without a limit, use top_k from config.yaml."""
+    """Return the best chunks. Without a limit, use top_k from config.yaml."""
     config = load_config()
+    limit = limit or config["top_k"]
+
+    if "reranker" not in config:
+        return find_chunks(question, limit, config)
+
+    # The reranker needs more chunks than we return, so that it has a choice.
+    how_many = config["rerank_top"]
+    chunks = find_chunks(question, max(limit, how_many), config)
+    return rerank(question, chunks, config["reranker"], how_many)[:limit]
+
+
+def find_chunks(question, limit, config):
+    """Search by meaning, by words, or both."""
     client = qdrant_store.connect()
-    vector = embed.embed_question(question)
-    return qdrant_store.find_closest(
-        client, config["qdrant"]["collection"], vector, limit or config["top_k"]
-    )
+    name = config["collection"]
+    kind = config.get("search", "dense")
+
+    if kind == "dense":
+        dense = embed.embed_question(question)
+        return qdrant_store.find_by_meaning(client, name, dense, limit)
+
+    weights = question_weights(get_words(question, config["words"]))
+    sparse_name = f"bm25_{config['words']}"
+
+    if kind == "bm25":
+        return qdrant_store.find_by_words(client, name, weights, sparse_name, limit)
+    elif kind == "hybrid":
+        dense = embed.embed_question(question)
+        return qdrant_store.find_by_both(
+            client,
+            name,
+            dense,
+            weights,
+            sparse_name,
+            limit,
+            config["candidates"],
+            config["rrf_k"],
+        )
+    else:
+        raise ValueError(f"Unknown search: {kind}")
 
 
 def main():

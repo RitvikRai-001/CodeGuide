@@ -32,7 +32,7 @@ Open `.env` and paste your key. If you use Grok, also set `llm: grok` in `config
 
     docker compose up -d
     python -m codeguide.setup_corpus
-    python -m codeguide.index.build
+    python -m codeguide.index.build E0
     python -m codeguide.retrieve.search "How do I add middleware?"
     python -m codeguide.ask "How do I add middleware?"
 
@@ -48,7 +48,7 @@ To score the search on the golden questions: `python -m evals.run E0`
 | Message | What to do |
 |---|---|
 | Connection refused, or "actively refused it" | Qdrant is off. Start Docker Desktop, then `docker compose up -d` |
-| Collection `e0_naive` doesn't exist | Run `python -m codeguide.index.build` |
+| Collection `e0_naive` doesn't exist | Run `python -m codeguide.index.build E0` |
 | No API key | Open `.env` and paste your key |
 | 401 from the LLM | The key is wrong, or `llm` in `config.yaml` names the other company |
 | 429 from the LLM | Too many requests. Wait a minute and try again |

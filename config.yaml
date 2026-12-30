@@ -21,6 +21,81 @@ leave_out:
 
 data_folder: data
 
+# The version that the app uses. Change it only after a new version wins.
+version: E2
+
+# Every version we test. Each one has its own collection in Qdrant, so the
+# old ones stay and can be tested again.
+#   chunker:    how files are cut. naive = by size, structure = by function
+#   header:     true = add the file and name on top of each chunk when embedding
+#   search:     dense = by meaning, bm25 = by exact words, hybrid = both
+#   reranker:   a model that reads question and chunk together and reorders them
+#   rerank_top: how many chunks it reorders. More is better but slower
+#   words:      how BM25 cuts text into words. plain, or code (splits names)
+#   beat:       the version it must beat
+#   main_score: the score that decides. We choose it BEFORE seeing the results.
+versions:
+  E0:
+    chunker: naive
+    collection: e0_naive
+  E1:
+    chunker: structure
+    collection: e1_structure
+    beat: E0
+    main_score: coverage@4k
+  E2:                      # E1 was a tie, so E0 is still the one to beat
+    chunker: structure
+    header: true
+    chunk_tokens: 440      # smaller, to leave room for the header
+    collection: e2_header
+    beat: E0
+    main_score: coverage@4k
+  E3:                      # the real candidate
+    chunker: structure
+    header: true
+    chunk_tokens: 440
+    collection: e3_hybrid
+    copy_vectors_from: e2_header   # same chunks, so no need to embed again
+    search: hybrid
+    words: code
+    beat: E2
+    main_score: recall@5
+  E3_plain:                # only to see if our own word cutter helps
+    collection: e3_hybrid
+    search: hybrid
+    words: plain
+    beat: E2
+    main_score: recall@5
+  E3_bm25:                 # only to see what BM25 does alone
+    collection: e3_hybrid
+    search: bm25
+    words: code
+    beat: E2
+    main_score: recall@5
+  E4:                      # hybrid search, then the BGE reranker
+    collection: e3_hybrid
+    search: hybrid
+    words: code
+    reranker: BAAI/bge-reranker-base
+    rerank_top: 20
+    beat: E2
+    main_score: recall@5
+  E4_small:                # the same with a much smaller, faster reranker
+    collection: e3_hybrid
+    search: hybrid
+    words: code
+    reranker: cross-encoder/ms-marco-MiniLM-L6-v2
+    rerank_top: 20
+    beat: E2
+    main_score: recall@5
+  E4_dense:                # only to see if hybrid helps the reranker
+    collection: e3_hybrid
+    search: dense
+    reranker: cross-encoder/ms-marco-MiniLM-L6-v2
+    rerank_top: 20
+    beat: E2
+    main_score: recall@5
+
 # Turns text into numbers. It reads at most 512 tokens at a time and adds
 # 2 of its own, so our chunks can have up to 510.
 embedding_model: BAAI/bge-small-en-v1.5
@@ -28,7 +103,11 @@ chunk_tokens: 510
 
 qdrant:
   url: http://127.0.0.1:6333   # on Windows, "localhost" can be about 2 seconds slower
-  collection: e0_naive
+
+# For hybrid search: how many chunks each search brings, and the RRF constant.
+# Our notes say k = 60. Qdrant counts ranks from 0, so there it is 61.
+candidates: 50
+rrf_k: 61
 
 # How many chunks the LLM gets to read.
 top_k: 8

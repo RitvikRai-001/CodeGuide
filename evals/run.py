@@ -16,7 +16,7 @@ import time
 
 import numpy as np
 
-from codeguide.config import PROJECT_FOLDER, load_config, snapshot_folder
+from codeguide.config import PROJECT_FOLDER, load_config, snapshot_folder, use_version
 from codeguide.index.embed import count_tokens
 from codeguide.retrieve.search import search
 from evals import metrics
@@ -63,13 +63,14 @@ def print_table(rows):
 
 def main():
     if len(sys.argv) not in (2, 3):
-        sys.exit("Give this version a name: python -m evals.run E0")
+        sys.exit("Say which version to test: python -m evals.run E0")
     name = sys.argv[1]
     split = "dev"
     if len(sys.argv) == 3:
         if sys.argv[2] != "test":
             sys.exit('The second word can only be "test".')
         split = "test"
+    use_version(name)
 
     config = load_config()
     questions = load_questions()
