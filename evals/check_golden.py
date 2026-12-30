@@ -11,7 +11,7 @@ import yaml
 
 from codeguide.config import PROJECT_FOLDER, load_config, snapshot_folder
 
-GOLDEN_FILE = PROJECT_FOLDER / "evals" / "golden" / "draft_questions.yaml"
+GOLDEN_FILE = PROJECT_FOLDER / "evals" / "golden" / "questions_v1.yaml"
 TYPES = ["single_file", "docs", "multi_hop", "issue", "unanswerable"]
 
 
@@ -37,6 +37,8 @@ def check(questions, folder):
     for q in questions:
         if q["type"] not in TYPES:
             raise ValueError(f"{q['id']}: unknown type {q['type']}")
+        if q["split"] not in ["dev", "test"]:
+            raise ValueError(f"{q['id']}: split must be dev or test")
 
         has_spans = len(q["gold_spans"]) > 0
         should_have_spans = q["type"] != "unanswerable"
@@ -71,8 +73,10 @@ def main():
     print("All questions are valid.")
     for name, count in Counter(q["type"] for q in questions).items():
         print(f"  {name:<13} {count}")
+    splits = Counter(q["split"] for q in questions)
     verified = sum(q["verified_by_me"] for q in questions)
-    print(f"  Total: {len(questions)}, verified by you: {verified}")
+    print(f"  Total: {len(questions)} ({splits['dev']} dev, {splits['test']} test)")
+    print(f"  Verified by you: {verified}")
 
 
 if __name__ == "__main__":

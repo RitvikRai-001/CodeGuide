@@ -29,3 +29,7 @@
   issues. The answers come from the 0.170.2 files, not from the issue threads.
 - Known limit: some answers also appear in other places in FastAPI. We list the
   best place, so a search that finds another correct place scores lower.
+- Version 1 has 150 questions: 100 dev and 50 test. The first 30 are all dev,
+  because we had already looked at their search results.
+- The first 26-question score (`evals/results/E0.json`) was only a trial. It
+  cannot be compared with scores on the 150 questions.

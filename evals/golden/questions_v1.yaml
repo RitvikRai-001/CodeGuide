@@ -1,0 +1,1468 @@
+# Golden questions, version 1: 150 questions.
+#
+# Written by Claude from the FastAPI 0.170.2 files, not from Code Guide's own
+# search. Choosing questions from our search would make the test too easy.
+#
+# split: dev  = used while we improve the search
+#        test = run once, at the very end. Do not tune anything on these.
+# verified_by_me: true only after a person has read the lines and agrees.
+# source_issue: the GitHub issue whose title gave the idea for the question.
+#
+# To see a question with its lines:  python -m evals.check_golden lookup-001
+
+# ---------- single_file: the answer is in one place in the code (8) ----------
+
+- id: lookup-001
+  type: single_file
+  split: dev
+  question: What does OAuth2PasswordBearer do when the Authorization header is missing?
+  answer: It raises a "not authenticated" error, or returns None if auto_error is False.
+  gold_spans:
+    - {file_path: fastapi/security/oauth2.py, start_line: 536, end_line: 544}
+  verified_by_me: true
+
+- id: lookup-002
+  type: single_file
+  split: dev
+  question: Which HTTP status codes does FastAPI treat as not allowed to have a response body?
+  answer: Any code below 200, and also 204, 205 and 304.
+  gold_spans:
+    - {file_path: fastapi/utils.py, start_line: 26, end_line: 40}
+  verified_by_me: true
+
+- id: lookup-003
+  type: single_file
+  split: dev
+  question: What rules must the prefix follow when I call include_router with a prefix?
+  answer: It must start with "/" and must not end with "/".
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 3866, end_line: 3870}
+  verified_by_me: true
+
+- id: lookup-004
+  type: single_file
+  split: dev
+  question: How does generate_unique_id build the operation ID for a route?
+  answer: >-
+    It joins the route name and path, replaces every non-word character with an
+    underscore, then adds an underscore and the HTTP method in lowercase.
+  gold_spans:
+    - {file_path: fastapi/utils.py, start_line: 95, end_line: 100}
+  verified_by_me: true
+
+- id: lookup-005
+  type: single_file
+  split: dev
+  question: What does HTTPBasic do if the credentials are not valid base64 or have no colon?
+  answer: It raises the "not authenticated" error in both cases, even if auto_error is False.
+  gold_spans:
+    - {file_path: fastapi/security/http.py, start_line: 214, end_line: 220}
+  verified_by_me: true
+
+- id: lookup-006
+  type: single_file
+  split: dev
+  question: What WWW-Authenticate value is sent when an API key is missing?
+  answer: The value is "APIKey", sent with a 401 "Not authenticated" error.
+  gold_spans:
+    - {file_path: fastapi/security/api_key.py, start_line: 41, end_line: 45}
+  verified_by_me: true
+
+- id: lookup-007
+  type: single_file
+  split: dev
+  question: What error type does FastAPI report when the request body is broken JSON?
+  answer: A RequestValidationError with type "json_invalid" and message "JSON decode error".
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 519, end_line: 534}
+  verified_by_me: true
+
+- id: lookup-008
+  type: single_file
+  split: dev
+  question: What happens if ensure_multipart_is_installed cannot find a multipart package?
+  answer: It logs an error and raises a RuntimeError with the "not installed" message.
+  gold_spans:
+    - {file_path: fastapi/dependencies/utils.py, start_line: 128, end_line: 151}
+  verified_by_me: true
+
+# ---------- docs: how do I do something (7) ----------
+
+- id: docs-001
+  type: docs
+  split: dev
+  question: How do I add a background task and pass arguments to it?
+  answer: >-
+    Call add_task() on the BackgroundTasks object with the function first, then
+    its normal arguments in order, then any keyword arguments.
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/background-tasks.md, start_line: 36, end_line: 46}
+  verified_by_me: true
+
+- id: docs-002
+  type: docs
+  split: dev
+  question: If I add two middlewares, which one runs first on the request?
+  answer: >-
+    The last one added runs first on the request, because it is the outermost.
+    On the response it runs last.
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/middleware.md, start_line: 70, end_line: 87}
+  verified_by_me: true
+
+- id: docs-003
+  type: docs
+  split: dev
+  question: How can a path parameter match a full file path that contains slashes?
+  answer: Use the path convertor, for example /files/{file_path:path}.
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/path-params.md, start_line: 218, end_line: 226}
+  verified_by_me: true
+
+- id: docs-004
+  type: docs
+  split: dev
+  question: How do I replace a dependency with a fake one in my tests?
+  answer: >-
+    Set app.dependency_overrides with the original function as the key and your
+    replacement function as the value.
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/testing-dependencies.md, start_line: 25, end_line: 29}
+  verified_by_me: true
+
+- id: docs-005
+  type: docs
+  split: dev
+  question: My database library does not support await. Should my endpoint use def or async def?
+  answer: Use normal def.
+  gold_spans:
+    - {file_path: docs/en/docs/async.md, start_line: 32, end_line: 39}
+  verified_by_me: true
+
+- id: docs-006
+  type: docs
+  split: dev
+  question: How do I turn off the Swagger UI and ReDoc pages?
+  answer: Set docs_url=None to turn off Swagger UI and redoc_url=None to turn off ReDoc.
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/metadata.md, start_line: 109, end_line: 116}
+  verified_by_me: true
+
+- id: docs-007
+  type: docs
+  split: dev
+  question: How do I make a yield dependency close before the response is sent?
+  answer: Use Depends(..., scope="function"). The default scope for yield is "request".
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/dependencies/dependencies-with-yield.md, start_line: 198, end_line: 210}
+  verified_by_me: true
+
+# ---------- multi_hop: needs two or more places in the code (6) ----------
+
+- id: multi-001
+  type: multi_hop
+  split: dev
+  question: In the code, how does FastAPI run a normal def endpoint and a normal def dependency?
+  answer: Both are run in a threadpool with run_in_threadpool, in two different places.
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 409, end_line: 415}
+    - {file_path: fastapi/dependencies/utils.py, start_line: 853, end_line: 858}
+  verified_by_me: true
+
+- id: multi-002
+  type: multi_hop
+  split: dev
+  question: Trace how a dependency override set on the app is used when a request is handled.
+  answer: >-
+    The app passes itself to its router as dependency_overrides_provider. The
+    request handler gives that to solve_dependencies, which looks up the original
+    function in dependency_overrides and calls the replacement instead.
+  gold_spans:
+    - {file_path: fastapi/applications.py, start_line: 1010, end_line: 1010}
+    - {file_path: fastapi/routing.py, start_line: 558, end_line: 565}
+    - {file_path: fastapi/dependencies/utils.py, start_line: 796, end_line: 812}
+  verified_by_me: true
+
+- id: multi-003
+  type: multi_hop
+  split: dev
+  question: If I raise HTTPException with status 204 and a detail message, will the client see the message?
+  answer: >-
+    No. The default handler checks whether the status code may have a body. 204
+    may not, so it returns an empty Response without the detail.
+  gold_spans:
+    - {file_path: fastapi/exception_handlers.py, start_line: 11, end_line: 17}
+    - {file_path: fastapi/utils.py, start_line: 39, end_line: 40}
+  verified_by_me: true
+
+- id: multi-004
+  type: multi_hop
+  split: dev
+  question: What happens, step by step, when a client sends "Authorization Basic abc" to an HTTPBearer endpoint?
+  answer: >-
+    The header is split into the scheme "Basic" and the value "abc". The scheme is
+    not "bearer", so it raises a 401 "Not authenticated" error, or returns None if
+    auto_error is False.
+  gold_spans:
+    - {file_path: fastapi/security/utils.py, start_line: 1, end_line: 7}
+    - {file_path: fastapi/security/http.py, start_line: 305, end_line: 320}
+    - {file_path: fastapi/security/http.py, start_line: 87, end_line: 92}
+  verified_by_me: true
+
+- id: multi-005
+  type: multi_hop
+  split: dev
+  question: How does invalid request data end up as a 422 response?
+  answer: >-
+    The request handler raises RequestValidationError when there are errors. The
+    app registers a default handler for it, and that handler returns JSON with
+    status 422 and the errors under "detail".
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 838, end_line: 845}
+    - {file_path: fastapi/applications.py, start_line: 1032, end_line: 1034}
+    - {file_path: fastapi/exception_handlers.py, start_line: 20, end_line: 26}
+  verified_by_me: true
+
+- id: multi-006
+  type: multi_hop
+  split: dev
+  question: In the code, how does FastAPI close function-scoped yield dependencies before request-scoped ones?
+  answer: >-
+    It keeps two exit stacks. The function stack closes as soon as the endpoint
+    finishes. The request stack closes after the response is sent. When solving a
+    yield dependency, it picks the stack that matches its scope.
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 181, end_line: 191}
+    - {file_path: fastapi/dependencies/utils.py, start_line: 835, end_line: 846}
+  verified_by_me: true
+
+# ---------- issue: ideas from real GitHub issues (5) ----------
+
+- id: issue-001
+  type: issue
+  split: dev
+  source_issue: 1663
+  question: I set allow_origins to "*" with allow_credentials=True and CORS does not work. Why?
+  answer: >-
+    When allow_credentials is True, origins, methods and headers cannot be "*".
+    You must list them.
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/cors.md, start_line: 60, end_line: 62}
+  verified_by_me: true
+
+- id: issue-002
+  type: issue
+  split: dev
+  source_issue: 244
+  question: A request to /users/me goes to my /users/{user_id} endpoint. How do I fix it?
+  answer: Declare /users/me before /users/{user_id}, because paths are checked in order.
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/path-params.md, start_line: 113, end_line: 123}
+  verified_by_me: true
+
+- id: issue-003
+  type: issue
+  split: dev
+  source_issue: 504
+  question: How do I create one HTTP client at startup and share it across all requests as a dependency?
+  answer: Use a yield dependency with Depends(..., scope="lifespan").
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/dependencies/dependencies-with-yield.md, start_line: 50, end_line: 54}
+  verified_by_me: true
+
+- id: issue-004
+  type: issue
+  split: dev
+  source_issue: 3361
+  question: I get 422 errors and want to log the body the client sent. How?
+  answer: >-
+    Add your own handler for RequestValidationError. The exception has the received
+    data in its body attribute.
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/handling-errors.md, start_line: 126, end_line: 128}
+    - {file_path: docs/en/docs/tutorial/handling-errors.md, start_line: 180, end_line: 184}
+  verified_by_me: true
+
+- id: issue-005
+  type: issue
+  split: dev
+  source_issue: 130
+  question: How can I serve a folder of html and js files?
+  answer: >-
+    Mount StaticFiles(directory="static") on a path such as /static. For a full
+    frontend, the docs recommend app.frontend() instead.
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/static-files.md, start_line: 3, end_line: 16}
+  verified_by_me: true
+
+# ---------- unanswerable: FastAPI has no such feature, so we must refuse (4) ----------
+
+- id: none-001
+  type: unanswerable
+  split: dev
+  question: How do I use FastAPI's built-in @app.rate_limit decorator?
+  answer: Refuse. There is no such decorator in the files.
+  gold_spans: []
+  verified_by_me: true
+
+- id: none-002
+  type: unanswerable
+  split: dev
+  question: What is the default value of max_retries in BackgroundTasks.add_task?
+  answer: Refuse. add_task has no max_retries setting.
+  gold_spans: []
+  verified_by_me: true
+
+- id: none-003
+  type: unanswerable
+  split: dev
+  question: How do I set the expiry time for FastAPI's built-in response cache?
+  answer: Refuse. There is no built-in response cache in the files.
+  gold_spans: []
+  verified_by_me: true
+
+- id: none-004
+  type: unanswerable
+  split: dev
+  question: Which cron format does @app.schedule accept?
+  answer: Refuse. There is no such decorator in the files.
+  gold_spans: []
+  verified_by_me: true
+
+# ---------- single_file: 32 more ----------
+
+- id: lookup-009
+  type: single_file
+  split: dev
+  question: "When does decimal_encoder return an int and when does it return a float?"
+  answer: "An int if the Decimal has no digits after the point (exponent 0 or more). Otherwise a float."
+  gold_spans:
+    - {file_path: fastapi/encoders.py, start_line: 77, end_line: 81}
+  verified_by_me: false
+
+- id: lookup-010
+  type: single_file
+  split: test
+  question: "How does jsonable_encoder turn a timedelta into JSON?"
+  answer: "It uses the total number of seconds."
+  gold_spans:
+    - {file_path: fastapi/encoders.py, start_line: 91, end_line: 91}
+  verified_by_me: false
+
+- id: lookup-011
+  type: single_file
+  split: test
+  question: "In jsonable_encoder, when is a custom_encoder used?"
+  answer: "First, before anything else. It checks the exact type, then checks with isinstance."
+  gold_spans:
+    - {file_path: fastapi/encoders.py, start_line: 231, end_line: 238}
+  verified_by_me: false
+
+- id: lookup-012
+  type: single_file
+  split: test
+  question: "What happens if I pass a pydantic.v1 model to jsonable_encoder?"
+  answer: "It raises PydanticV1NotSupportedError and asks you to update the model."
+  gold_spans:
+    - {file_path: fastapi/encoders.py, start_line: 341, end_line: 345}
+  verified_by_me: false
+
+- id: lookup-013
+  type: single_file
+  split: test
+  question: "What does jsonable_encoder do with an unknown object that is not in its list of types?"
+  answer: "It tries dict(obj), then vars(obj). If both fail, it raises ValueError."
+  gold_spans:
+    - {file_path: fastapi/encoders.py, start_line: 346, end_line: 355}
+  verified_by_me: false
+
+- id: lookup-014
+  type: single_file
+  split: dev
+  question: "What does sqlalchemy_safe do in jsonable_encoder?"
+  answer: "It skips dict keys that start with _sa."
+  gold_spans:
+    - {file_path: fastapi/encoders.py, start_line: 288, end_line: 297}
+  verified_by_me: false
+
+- id: lookup-015
+  type: single_file
+  split: dev
+  question: "What happens if a ServerSentEvent has both data and raw_data?"
+  answer: "It raises a ValueError, because only one of them can be set."
+  gold_spans:
+    - {file_path: fastapi/sse.py, start_line: 150, end_line: 155}
+  verified_by_me: false
+
+- id: lookup-016
+  type: single_file
+  split: dev
+  question: "How does format_sse_event send text that has several lines?"
+  answer: "It splits the text on line breaks and writes each line with its own data prefix."
+  gold_spans:
+    - {file_path: fastapi/sse.py, start_line: 159, end_line: 162}
+    - {file_path: fastapi/sse.py, start_line: 221, end_line: 223}
+  verified_by_me: false
+
+- id: lookup-017
+  type: single_file
+  split: dev
+  question: "How often does FastAPI send a keep-alive ping on an idle SSE stream, and what is sent?"
+  answer: "Every 15 seconds. It sends the comment line \": ping\"."
+  gold_spans:
+    - {file_path: fastapi/sse.py, start_line: 236, end_line: 241}
+  verified_by_me: false
+
+- id: lookup-018
+  type: single_file
+  split: dev
+  question: "What happens if I run the fastapi command but fastapi[standard] is not installed?"
+  answer: "It prints a message telling you to install fastapi[standard] and raises a RuntimeError."
+  gold_spans:
+    - {file_path: fastapi/cli.py, start_line: 8, end_line: 13}
+  verified_by_me: false
+
+- id: lookup-019
+  type: single_file
+  split: dev
+  question: "What error do I get from app.mcp() if FastMCP is not installed?"
+  answer: "A RuntimeError that says to install fastapi[mcp]."
+  gold_spans:
+    - {file_path: fastapi/_mcp.py, start_line: 33, end_line: 36}
+  verified_by_me: false
+
+- id: lookup-020
+  type: single_file
+  split: test
+  question: "What name and version does an MCP server made with app.mcp() get by default?"
+  answer: "The title and the version of the FastAPI app."
+  gold_spans:
+    - {file_path: fastapi/_mcp.py, start_line: 38, end_line: 41}
+  verified_by_me: false
+
+- id: lookup-021
+  type: single_file
+  split: test
+  question: "Which item does get_value_or_default return?"
+  answer: "The first one that is not a DefaultPlaceholder. If all are placeholders, the first item."
+  gold_spans:
+    - {file_path: fastapi/utils.py, start_line: 132, end_line: 136}
+  verified_by_me: false
+
+- id: lookup-022
+  type: single_file
+  split: dev
+  question: "What does deep_dict_update do when both values are lists?"
+  answer: "It joins them, with the main list first."
+  gold_spans:
+    - {file_path: fastapi/utils.py, start_line: 111, end_line: 116}
+  verified_by_me: false
+
+- id: lookup-023
+  type: single_file
+  split: dev
+  question: "What is the scope_str attribute of SecurityScopes?"
+  answer: "All the required scopes in one string, separated by spaces."
+  gold_spans:
+    - {file_path: fastapi/security/oauth2.py, start_line: 685, end_line: 693}
+  verified_by_me: false
+
+- id: lookup-024
+  type: single_file
+  split: dev
+  question: "Where does APIKeyQuery read the key from?"
+  answer: "From the query parameters of the request, using the name you gave it."
+  gold_spans:
+    - {file_path: fastapi/security/api_key.py, start_line: 142, end_line: 144}
+  verified_by_me: false
+
+- id: lookup-025
+  type: single_file
+  split: test
+  question: "What does the OpenIdConnect security class return when the Authorization header is present?"
+  answer: "The whole Authorization header value, without checking the scheme."
+  gold_spans:
+    - {file_path: fastapi/security/open_id_connect_url.py, start_line: 87, end_line: 94}
+  verified_by_me: false
+
+- id: lookup-026
+  type: single_file
+  split: test
+  question: "How does FastAPI find the parameter names inside a path string?"
+  answer: "get_path_param_names uses a regular expression to find every name inside curly brackets."
+  gold_spans:
+    - {file_path: fastapi/utils.py, start_line: 43, end_line: 44}
+  verified_by_me: false
+
+- id: lookup-027
+  type: single_file
+  split: test
+  question: "What does create_model_field do when Pydantic cannot build a schema for the type?"
+  answer: "It raises a FastAPIError with the \"Invalid args for response field\" message."
+  gold_spans:
+    - {file_path: fastapi/utils.py, start_line: 72, end_line: 77}
+  verified_by_me: false
+
+- id: lookup-028
+  type: single_file
+  split: dev
+  question: "In the code, what scope does a yield dependency get if I do not set one?"
+  answer: "\"request\". Dependencies without yield get None."
+  gold_spans:
+    - {file_path: fastapi/dependencies/models.py, start_line: 240, end_line: 245}
+  verified_by_me: false
+
+- id: lookup-029
+  type: single_file
+  split: test
+  question: "What is the dependency cache key made of?"
+  answer: "The function, its OAuth2 scopes if it uses them, and its scope."
+  gold_spans:
+    - {file_path: fastapi/dependencies/models.py, start_line: 87, end_line: 101}
+  verified_by_me: false
+
+- id: lookup-030
+  type: single_file
+  split: dev
+  question: "What error is raised when a request-scoped yield dependency depends on a function-scoped one?"
+  answer: "DependencyScopeError."
+  gold_spans:
+    - {file_path: fastapi/dependencies/utils.py, start_line: 429, end_line: 442}
+  verified_by_me: false
+
+- id: lookup-031
+  type: single_file
+  split: dev
+  question: "What does get_dependant do if a lifespan dependency needs a parameter that is not a lifespan dependency?"
+  answer: "It raises DependencyScopeError."
+  gold_spans:
+    - {file_path: fastapi/dependencies/utils.py, start_line: 419, end_line: 426}
+  verified_by_me: false
+
+- id: lookup-032
+  type: single_file
+  split: dev
+  question: "With no Query or Body given, how does analyze_param decide where a parameter comes from?"
+  answer: "Path if the name is in the path, File for uploads, Body for non-simple types, and Query for the rest."
+  gold_spans:
+    - {file_path: fastapi/dependencies/utils.py, start_line: 588, end_line: 602}
+  verified_by_me: false
+
+- id: lookup-033
+  type: single_file
+  split: dev
+  question: "What happens if I use Query() for a parameter that is in the path?"
+  answer: "An assertion fails with \"Cannot use Query for path param\"."
+  gold_spans:
+    - {file_path: fastapi/dependencies/utils.py, start_line: 618, end_line: 623}
+  verified_by_me: false
+
+- id: lookup-034
+  type: single_file
+  split: dev
+  question: "How does FastAPI recognise a file input that the user left empty?"
+  answer: "It is an UploadFile with an empty filename and a size of 0."
+  gold_spans:
+    - {file_path: fastapi/dependencies/utils.py, start_line: 942, end_line: 944}
+  verified_by_me: false
+
+- id: lookup-035
+  type: single_file
+  split: test
+  question: "In analyze_param, how is the alias of a header parameter made?"
+  answer: "If there is no alias and convert_underscores is on, underscores become hyphens."
+  gold_spans:
+    - {file_path: fastapi/dependencies/utils.py, start_line: 649, end_line: 653}
+  verified_by_me: false
+
+- id: lookup-036
+  type: single_file
+  split: dev
+  question: "In the code, what makes FastAPI embed body fields when there is more than one body parameter?"
+  answer: "_should_embed_body_fields returns True when there is more than one different field name."
+  gold_spans:
+    - {file_path: fastapi/dependencies/utils.py, start_line: 1186, end_line: 1191}
+  verified_by_me: false
+
+- id: lookup-037
+  type: single_file
+  split: dev
+  question: "What does FastAPI do with NaN or infinite floats when it streams JSON?"
+  answer: "_normalize_non_finite_floats replaces them with None, so they become null."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 348, end_line: 356}
+  verified_by_me: false
+
+- id: lookup-038
+  type: single_file
+  split: dev
+  question: "Which headers does FastAPI add to an SSE response to stop caching and Nginx buffering?"
+  answer: "Cache-Control: no-cache and X-Accel-Buffering: no."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 722, end_line: 729}
+  verified_by_me: false
+
+- id: lookup-039
+  type: single_file
+  split: test
+  question: "What does APIRoute send when the HTTP method is not allowed?"
+  answer: "A 405 error with an Allow header that lists the allowed methods."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 1409, end_line: 1415}
+  verified_by_me: false
+
+- id: lookup-040
+  type: single_file
+  split: test
+  question: "If my endpoint returns its own Response, are background tasks still attached?"
+  answer: "Yes, if that Response has no background task of its own."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 795, end_line: 798}
+  verified_by_me: false
+
+
+# ---------- docs: 28 more ----------
+
+- id: docs-008
+  type: docs
+  split: dev
+  question: "If I set both a return type and response_model, which one does FastAPI use?"
+  answer: "response_model takes priority."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/response-model.md, start_line: 61, end_line: 65}
+  verified_by_me: false
+
+- id: docs-009
+  type: docs
+  split: test
+  question: "How do I leave default values out of the response?"
+  answer: "Set response_model_exclude_unset=True in the decorator."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/response-model.md, start_line: 237, end_line: 243}
+  verified_by_me: false
+
+- id: docs-010
+  type: docs
+  split: test
+  question: "Why should I use UploadFile instead of bytes for big files?"
+  answer: "It keeps the file in memory only up to a limit and then moves it to disk, so it does not use all the memory."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/request-files.md, start_line: 59, end_line: 67}
+  verified_by_me: false
+
+- id: docs-011
+  type: docs
+  split: test
+  question: "How do I make a file upload optional?"
+  answer: "Use a type that allows None and set the default to None."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/request-files.md, start_line: 136, end_line: 140}
+  verified_by_me: false
+
+- id: docs-012
+  type: docs
+  split: dev
+  question: "How do I accept several files in one request?"
+  answer: "Declare a list of UploadFile or a list of bytes."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/request-files.md, start_line: 148, end_line: 158}
+  verified_by_me: false
+
+- id: docs-013
+  type: docs
+  split: dev
+  question: "How do I require login for a whole group of endpoints at once?"
+  answer: "Put the dependency in the dependencies list of the APIRouter."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/bigger-applications.md, start_line: 167, end_line: 167}
+    - {file_path: docs/en/docs/tutorial/bigger-applications.md, start_line: 190, end_line: 194}
+  verified_by_me: false
+
+- id: docs-014
+  type: docs
+  split: test
+  question: "How can I serve the same routes under both /api/v1 and /api/latest?"
+  answer: "Call include_router more than once with the same router and different prefixes."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/bigger-applications.md, start_line: 518, end_line: 522}
+  verified_by_me: false
+
+- id: docs-015
+  type: docs
+  split: test
+  question: "How do I make a dependency run again instead of using the saved value in the same request?"
+  answer: "Set use_cache=False in Depends."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/dependencies/sub-dependencies.md, start_line: 59, end_line: 72}
+  verified_by_me: false
+
+- id: docs-016
+  type: docs
+  split: dev
+  question: "How do I run a dependency when I do not need its return value?"
+  answer: "Add it to the dependencies list in the path operation decorator."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md, start_line: 3, end_line: 19}
+  verified_by_me: false
+
+- id: docs-017
+  type: docs
+  split: dev
+  question: "How do I apply a dependency to every endpoint in the app?"
+  answer: "Pass dependencies to FastAPI()."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/dependencies/global-dependencies.md, start_line: 3, end_line: 9}
+  verified_by_me: false
+
+- id: docs-018
+  type: docs
+  split: dev
+  question: "How do I stop Header from changing underscores to hyphens?"
+  answer: "Set convert_underscores=False."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/header-params.md, start_line: 41, end_line: 49}
+  verified_by_me: false
+
+- id: docs-019
+  type: docs
+  split: dev
+  question: "How do I receive the same header more than once?"
+  answer: "Declare it with a list type."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/header-params.md, start_line: 57, end_line: 67}
+  verified_by_me: false
+
+- id: docs-020
+  type: docs
+  split: dev
+  question: "Which values does a bool query parameter accept as true and false?"
+  answer: "1, true, on and yes are True. 0, false, off and no are False. Anything else gives a 422 error."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/query-params.md, start_line: 74, end_line: 116}
+  verified_by_me: false
+
+- id: docs-021
+  type: docs
+  split: test
+  question: "How do I make a query parameter required?"
+  answer: "Do not give it a default value."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/query-params.md, start_line: 129, end_line: 139}
+  verified_by_me: false
+
+- id: docs-022
+  type: docs
+  split: dev
+  question: "How do I send a single number in the JSON body instead of the URL?"
+  answer: "Declare it with Body()."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/body-multiple-params.md, start_line: 66, end_line: 76}
+  verified_by_me: false
+
+- id: docs-023
+  type: docs
+  split: dev
+  question: "How do I make FastAPI expect the body inside a key such as \"item\"?"
+  answer: "Use Body(embed=True)."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/body-multiple-params.md, start_line: 120, end_line: 130}
+  verified_by_me: false
+
+- id: docs-024
+  type: docs
+  split: dev
+  question: "How do I update only the fields that the client sent?"
+  answer: "Use model_dump(exclude_unset=True) and then model_copy(update=...)."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/body-updates.md, start_line: 47, end_line: 63}
+  verified_by_me: false
+
+- id: docs-025
+  type: docs
+  split: test
+  question: "How do I load settings from a .env file?"
+  answer: "Set env_file in the model_config of your Pydantic Settings class."
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/settings.md, start_line: 216, end_line: 228}
+  verified_by_me: false
+
+- id: docs-026
+  type: docs
+  split: dev
+  question: "How do I know when a WebSocket client disconnects?"
+  answer: "receive_text() raises WebSocketDisconnect, which you can catch."
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/websockets.md, start_line: 153, end_line: 157}
+  verified_by_me: false
+
+- id: docs-027
+  type: docs
+  split: dev
+  question: "How do I write an async test that sends requests to my app?"
+  answer: "Mark the test with pytest.mark.anyio and use AsyncClient with await."
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/async-tests.md, start_line: 55, end_line: 69}
+  verified_by_me: false
+
+- id: docs-028
+  type: docs
+  split: dev
+  question: "When must I set an override for a lifespan dependency in a test?"
+  answer: "Before entering the with TestClient(app) block, because lifespan dependencies start there."
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/testing-lifespan.md, start_line: 15, end_line: 15}
+  verified_by_me: false
+
+- id: docs-029
+  type: docs
+  split: dev
+  question: "How do I limit the size of the request body?"
+  answer: "Set max_body_size in bytes on the app, a router or one path operation."
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/request-body-limits.md, start_line: 3, end_line: 11}
+  verified_by_me: false
+
+- id: docs-030
+  type: docs
+  split: test
+  question: "How do I run FastAPI with several worker processes?"
+  answer: "Use the --workers option, for example fastapi run --workers 4."
+  gold_spans:
+    - {file_path: docs/en/docs/deployment/server-workers.md, start_line: 28, end_line: 39}
+  verified_by_me: false
+
+- id: docs-031
+  type: docs
+  split: test
+  question: "How do I set a cookie and still return a normal dict?"
+  answer: "Add a parameter of type Response, set the cookie on it, and return your dict."
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/response-cookies.md, start_line: 3, end_line: 15}
+  verified_by_me: false
+
+- id: docs-032
+  type: docs
+  split: test
+  question: "How do I get the IP address of the client?"
+  answer: "Add a parameter of type Request and read the client host from it."
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/using-request-directly.md, start_line: 26, end_line: 34}
+  verified_by_me: false
+
+- id: docs-033
+  type: docs
+  split: test
+  question: "How do I compress responses, and what is the smallest size that gets compressed?"
+  answer: "Add GZipMiddleware. By default, responses under 500 bytes are not compressed."
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/middleware.md, start_line: 75, end_line: 86}
+  verified_by_me: false
+
+- id: docs-034
+  type: docs
+  split: test
+  question: "How do I stream server-sent events?"
+  answer: "Use yield in the endpoint and set response_class=EventSourceResponse."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/server-sent-events.md, start_line: 36, end_line: 40}
+  verified_by_me: false
+
+- id: docs-035
+  type: docs
+  split: dev
+  question: "How do I return an HTML page?"
+  answer: "Set response_class=HTMLResponse in the decorator."
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/custom-response.md, start_line: 35, end_line: 42}
+  verified_by_me: false
+
+
+# ---------- multi_hop: 24 more ----------
+
+- id: multi-007
+  type: multi_hop
+  split: test
+  question: "What status code and body does the client get when it sends broken JSON, and how does that happen?"
+  answer: "The handler raises RequestValidationError with a json_invalid error, and the default handler returns status 422 with the errors under detail."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 519, end_line: 534}
+    - {file_path: fastapi/exception_handlers.py, start_line: 20, end_line: 26}
+  verified_by_me: false
+
+- id: multi-008
+  type: multi_hop
+  split: test
+  question: "What happens when a WebSocket connection has invalid parameters?"
+  answer: "WebSocketRequestValidationError is raised. The default handler registered by the app closes the socket with the policy violation code 1008."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 887, end_line: 893}
+    - {file_path: fastapi/applications.py, start_line: 1037, end_line: 1040}
+    - {file_path: fastapi/exception_handlers.py, start_line: 29, end_line: 34}
+  verified_by_me: false
+
+- id: multi-009
+  type: multi_hop
+  split: dev
+  question: "In the code, how does FastAPI turn a return value into JSON with and without a response model?"
+  answer: "With a response field, the value is validated and serialized, straight to JSON bytes if no response class was set. Without one, it uses jsonable_encoder."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 373, end_line: 399}
+    - {file_path: fastapi/routing.py, start_line: 803, end_line: 832}
+  verified_by_me: false
+
+- id: multi-010
+  type: multi_hop
+  split: dev
+  question: "What is raised when an endpoint returns data that does not match its response model, and what does it carry?"
+  answer: "serialize_response raises ResponseValidationError, which holds the errors, the returned body and the endpoint details."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 380, end_line: 386}
+    - {file_path: fastapi/exceptions.py, start_line: 234, end_line: 243}
+  verified_by_me: false
+
+- id: multi-011
+  type: multi_hop
+  split: dev
+  question: "How do background tasks get from the endpoint to being run?"
+  answer: "The solved background tasks are put into the response arguments, and the task object then runs each task in order."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 418, end_line: 423}
+    - {file_path: fastapi/background.py, start_line: 64, end_line: 67}
+  verified_by_me: false
+
+- id: multi-012
+  type: multi_hop
+  split: dev
+  question: "When and how are uploaded files closed after a form request?"
+  answer: "The handler registers body.close on a stack made by AsyncExitStackMiddleware. The stack closes when the request is done."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 494, end_line: 499}
+    - {file_path: fastapi/middleware/asyncexitstack.py, start_line: 15, end_line: 18}
+  verified_by_me: false
+
+- id: multi-013
+  type: multi_hop
+  split: dev
+  question: "How does FastAPI run a normal (not async) yield dependency without blocking?"
+  answer: "It wraps the generator in a context manager and runs its start and end in a threadpool."
+  gold_spans:
+    - {file_path: fastapi/dependencies/utils.py, start_line: 705, end_line: 725}
+    - {file_path: fastapi/concurrency.py, start_line: 45, end_line: 61}
+  verified_by_me: false
+
+- id: multi-014
+  type: multi_hop
+  split: test
+  question: "How does the code make sure a shared dependency is called only once per request?"
+  answer: "It builds a cache key for the dependency and, if use_cache is on and the key is in the cache, uses the saved value."
+  gold_spans:
+    - {file_path: fastapi/dependencies/models.py, start_line: 97, end_line: 101}
+    - {file_path: fastapi/dependencies/utils.py, start_line: 833, end_line: 834}
+    - {file_path: fastapi/dependencies/utils.py, start_line: 861, end_line: 862}
+  verified_by_me: false
+
+- id: multi-015
+  type: multi_hop
+  split: dev
+  question: "How do scopes from Security() end up in a SecurityScopes parameter?"
+  answer: "get_dependant copies the scopes to the sub-dependency, _get_oauth_scopes joins them with the parent scopes, and solve_dependencies creates SecurityScopes with the result."
+  gold_spans:
+    - {file_path: fastapi/dependencies/utils.py, start_line: 443, end_line: 446}
+    - {file_path: fastapi/dependencies/models.py, start_line: 76, end_line: 84}
+    - {file_path: fastapi/dependencies/utils.py, start_line: 910, end_line: 913}
+  verified_by_me: false
+
+- id: multi-016
+  type: multi_hop
+  split: dev
+  question: "What response does a client get from OAuth2AuthorizationCodeBearer without a token?"
+  answer: "Its call method raises the error made by the parent OAuth2 class: a 401 with \"Not authenticated\" and a Bearer challenge."
+  gold_spans:
+    - {file_path: fastapi/security/oauth2.py, start_line: 642, end_line: 650}
+    - {file_path: fastapi/security/oauth2.py, start_line: 417, end_line: 421}
+  verified_by_me: false
+
+- id: multi-017
+  type: multi_hop
+  split: dev
+  question: "What happens step by step when APIKeyCookie gets a request without its cookie?"
+  answer: "It reads the cookie, check_api_key sees that it is empty, and a 401 error is raised unless auto_error is False."
+  gold_spans:
+    - {file_path: fastapi/security/api_key.py, start_line: 318, end_line: 320}
+    - {file_path: fastapi/security/api_key.py, start_line: 47, end_line: 52}
+    - {file_path: fastapi/security/api_key.py, start_line: 41, end_line: 45}
+  verified_by_me: false
+
+- id: multi-018
+  type: multi_hop
+  split: dev
+  question: "How does the realm I give to HTTPBasic reach the client on a failed login?"
+  answer: "make_authenticate_headers puts the realm in WWW-Authenticate, and make_not_authenticated_error sends those headers with a 401."
+  gold_spans:
+    - {file_path: fastapi/security/http.py, start_line: 199, end_line: 202}
+    - {file_path: fastapi/security/http.py, start_line: 87, end_line: 92}
+  verified_by_me: false
+
+- id: multi-019
+  type: multi_hop
+  split: test
+  question: "How does FastAPI answer a HEAD request for a streaming GET endpoint without sending the body?"
+  answer: "The route marks the request as a HEAD fallback, and the response body is replaced with a stream that sends only empty bytes."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 1406, end_line: 1408}
+    - {file_path: fastapi/routing.py, start_line: 186, end_line: 188}
+    - {file_path: fastapi/routing.py, start_line: 152, end_line: 157}
+  verified_by_me: false
+
+- id: multi-020
+  type: multi_hop
+  split: dev
+  question: "How does the code send a ping when an SSE generator is idle?"
+  answer: "It waits for data with a time limit of _PING_INTERVAL. On a timeout it sends KEEPALIVE_COMMENT."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 680, end_line: 686}
+    - {file_path: fastapi/sse.py, start_line: 236, end_line: 241}
+  verified_by_me: false
+
+- id: multi-021
+  type: multi_hop
+  split: dev
+  question: "In the code, what happens to /docs and /redoc when openapi_url is None?"
+  answer: "Neither is added, because both need openapi_url to be set."
+  gold_spans:
+    - {file_path: fastapi/applications.py, start_line: 1168, end_line: 1168}
+    - {file_path: fastapi/applications.py, start_line: 1196, end_line: 1196}
+  verified_by_me: false
+
+- id: multi-022
+  type: multi_hop
+  split: dev
+  question: "Where does the default operation ID come from, and what happens if two routes have the same one?"
+  answer: "generate_unique_id builds it from the name, path and method. A repeated ID only gives a warning."
+  gold_spans:
+    - {file_path: fastapi/utils.py, start_line: 95, end_line: 100}
+    - {file_path: fastapi/openapi/utils.py, start_line: 288, end_line: 295}
+  verified_by_me: false
+
+- id: multi-023
+  type: multi_hop
+  split: dev
+  question: "What happens in the code if I use Form() without python-multipart installed?"
+  answer: "analyze_param calls ensure_multipart_is_installed, which raises a RuntimeError."
+  gold_spans:
+    - {file_path: fastapi/dependencies/utils.py, start_line: 630, end_line: 631}
+    - {file_path: fastapi/dependencies/utils.py, start_line: 128, end_line: 151}
+  verified_by_me: false
+
+- id: multi-024
+  type: multi_hop
+  split: dev
+  question: "How does a validation error message know the file and line of my endpoint?"
+  answer: "The file, line and function are read with inspect, and the exception adds them to its text."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 332, end_line: 340}
+    - {file_path: fastapi/exceptions.py, start_line: 193, end_line: 202}
+  verified_by_me: false
+
+- id: multi-025
+  type: multi_hop
+  split: test
+  question: "If I register a handler for Exception, where does FastAPI put it?"
+  answer: "It is taken out of the normal handlers and given to ServerErrorMiddleware, the outermost middleware."
+  gold_spans:
+    - {file_path: fastapi/applications.py, start_line: 1070, end_line: 1074}
+    - {file_path: fastapi/applications.py, start_line: 1076, end_line: 1078}
+  verified_by_me: false
+
+- id: multi-026
+  type: multi_hop
+  split: test
+  question: "If an endpoint with status_code=204 returns a dict, what is sent?"
+  answer: "The body is cleared, because 204 is a status code that may not have one."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 834, end_line: 837}
+    - {file_path: fastapi/utils.py, start_line: 39, end_line: 40}
+  verified_by_me: false
+
+- id: multi-027
+  type: multi_hop
+  split: test
+  question: "How do form limits set on a router reach the code that parses the form?"
+  answer: "The router saves its limits in the request scope, and the handler merges them with the route's own limits before calling request.form."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 991, end_line: 996}
+    - {file_path: fastapi/routing.py, start_line: 984, end_line: 988}
+    - {file_path: fastapi/routing.py, start_line: 495, end_line: 498}
+  verified_by_me: false
+
+- id: multi-028
+  type: multi_hop
+  split: test
+  question: "In the code, how are old on_startup handlers still run?"
+  answer: "_DefaultLifespan calls the router's _startup when it is entered, which runs each handler and awaits the async ones."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 311, end_line: 315}
+    - {file_path: fastapi/routing.py, start_line: 7173, end_line: 7177}
+  verified_by_me: false
+
+- id: multi-029
+  type: multi_hop
+  split: test
+  question: "What happens to a JSON body sent without a Content-Type header, and how do I change that?"
+  answer: "By default it is not read as JSON. Set strict_content_type=False to parse it as JSON."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 504, end_line: 507}
+    - {file_path: docs/en/docs/advanced/strict-content-type.md, start_line: 73, end_line: 79}
+  verified_by_me: false
+
+- id: multi-030
+  type: multi_hop
+  split: test
+  question: "How can I make HTTPBearer return 403 instead of 401, and which method do I override?"
+  answer: "Subclass it and override make_not_authenticated_error, which returns the 401 error by default."
+  gold_spans:
+    - {file_path: docs/en/docs/how-to/authentication-error-status-code.md, start_line: 7, end_line: 15}
+    - {file_path: fastapi/security/http.py, start_line: 87, end_line: 92}
+  verified_by_me: false
+
+
+# ---------- issue: 20 more ----------
+
+- id: issue-006
+  type: issue
+  split: dev
+  source_issue: 717
+  question: "How do I send an empty 204 response?"
+  answer: "Set status_code=204 in the decorator. FastAPI then clears the body."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/response-status-code.md, start_line: 3, end_line: 11}
+    - {file_path: fastapi/routing.py, start_line: 834, end_line: 835}
+  verified_by_me: false
+
+- id: issue-007
+  type: issue
+  split: test
+  source_issue: 2448
+  question: "I use a normal def endpoint, so I cannot await file.read(). How do I read an UploadFile?"
+  answer: "Read it through the file attribute: myfile.file.read()."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/request-files.md, start_line: 94, end_line: 98}
+  verified_by_me: false
+
+- id: issue-008
+  type: issue
+  split: dev
+  source_issue: 2387
+  question: "Why can I not send a JSON body and a file in the same request?"
+  answer: "The request is encoded as multipart/form-data, not JSON. This is a rule of HTTP, not of FastAPI."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/request-forms-and-files.md, start_line: 31, end_line: 37}
+  verified_by_me: false
+
+- id: issue-009
+  type: issue
+  split: dev
+  source_issue: 318
+  question: "Can I use a Pydantic model for the query parameters of a GET request?"
+  answer: "Yes. Declare the model and mark the parameter with Query()."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/query-param-models.md, start_line: 13, end_line: 19}
+  verified_by_me: false
+
+- id: issue-010
+  type: issue
+  split: test
+  source_issue: 258
+  question: "How do I send a message to all connected WebSocket clients, and does it work with several workers?"
+  answer: "Keep the connections in a list and send to each one. It works only with a single process. For more, the docs suggest encode/broadcaster."
+  gold_spans:
+    - {file_path: docs_src/websockets_/tutorial003.py, start_line: 58, end_line: 60}
+    - {file_path: docs/en/docs/advanced/websockets.md, start_line: 171, end_line: 179}
+  verified_by_me: false
+
+- id: issue-011
+  type: issue
+  split: dev
+  source_issue: 1655
+  question: "How do I pass my own arguments to a dependency?"
+  answer: "Make a class with __init__ for your arguments and __call__ for the dependency, and use an instance in Depends."
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/advanced-dependencies.md, start_line: 19, end_line: 29}
+    - {file_path: docs/en/docs/advanced/advanced-dependencies.md, start_line: 41, end_line: 43}
+  verified_by_me: false
+
+- id: issue-012
+  type: issue
+  split: dev
+  source_issue: 508
+  question: "How can I give my app its configuration so that it is easy to change in tests?"
+  answer: "Return the settings from a dependency, which you can override in tests."
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/settings.md, start_line: 143, end_line: 147}
+  verified_by_me: false
+
+- id: issue-013
+  type: issue
+  split: dev
+  source_issue: 23
+  question: "How do I run my FastAPI app in the VS Code or PyCharm debugger?"
+  answer: "Import uvicorn in your file and call it directly, then start that file with the debugger."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/debugging.md, start_line: 3, end_line: 9}
+  verified_by_me: false
+
+- id: issue-014
+  type: issue
+  split: test
+  source_issue: 551
+  question: "How many Uvicorn workers should I use per container on Kubernetes?"
+  answer: "One process per container. Let the cluster make more copies."
+  gold_spans:
+    - {file_path: docs/en/docs/deployment/docker.md, start_line: 483, end_line: 489}
+  verified_by_me: false
+
+- id: issue-015
+  type: issue
+  split: test
+  source_issue: 829
+  question: "My proxy removes the /api/v1 prefix. How do I tell FastAPI about it?"
+  answer: "Use the --root-path option, for example --root-path /api/v1."
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/behind-a-proxy.md, start_line: 164, end_line: 172}
+  verified_by_me: false
+
+- id: issue-016
+  type: issue
+  split: dev
+  source_issue: 1273
+  question: "Why does TestClient not work inside an async test?"
+  answer: "TestClient uses its own trick to call the async app from normal functions, which fails inside async functions. Use HTTPX directly."
+  gold_spans:
+    - {file_path: docs/en/docs/advanced/async-tests.md, start_line: 13, end_line: 19}
+  verified_by_me: false
+
+- id: issue-017
+  type: issue
+  split: dev
+  source_issue: 1378
+  question: "How do I keep the password out of the user data I return?"
+  answer: "Make an output model without the password and use it as the response_model."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/response-model.md, start_line: 109, end_line: 123}
+  verified_by_me: false
+
+- id: issue-018
+  type: issue
+  split: dev
+  source_issue: 246
+  question: "How do I show a dropdown with fixed choices for a path parameter in the docs?"
+  answer: "Make an Enum with the allowed values and use it as the type of the parameter."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/path-params.md, start_line: 131, end_line: 155}
+  verified_by_me: false
+
+- id: issue-019
+  type: issue
+  split: test
+  source_issue: 2296
+  question: "Can I use a return type instead of response_model?"
+  answer: "Yes. FastAPI uses the return type to validate, document, serialize and filter the output."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/response-model.md, start_line: 3, end_line: 20}
+  verified_by_me: false
+
+- id: issue-020
+  type: issue
+  split: dev
+  source_issue: 1762
+  question: "The docs page does not load because the CDN is blocked. How do I use another CDN?"
+  answer: "Turn off the automatic docs and add your own docs routes with swagger_js_url and swagger_css_url."
+  gold_spans:
+    - {file_path: docs/en/docs/how-to/custom-docs-ui-assets.md, start_line: 9, end_line: 33}
+  verified_by_me: false
+
+- id: issue-021
+  type: issue
+  split: dev
+  source_issue: 726
+  question: "How do I get a new database session for each request?"
+  answer: "Use a dependency with yield that opens a Session."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/sql-databases.md, start_line: 92, end_line: 98}
+    - {file_path: docs_src/sql_databases/tutorial001.py, start_line: 25, end_line: 30}
+  verified_by_me: false
+
+- id: issue-022
+  type: issue
+  split: dev
+  source_issue: 1825
+  question: "Will blocking SQLAlchemy calls in a def endpoint block the whole server?"
+  answer: "No. A normal def endpoint runs in an external threadpool."
+  gold_spans:
+    - {file_path: docs/en/docs/async.md, start_line: 416, end_line: 418}
+  verified_by_me: false
+
+- id: issue-023
+  type: issue
+  split: test
+  source_issue: 2639
+  question: "Is the APIRouter prefix used for WebSocket routes?"
+  answer: "Yes. add_api_websocket_route joins the router prefix and the path."
+  gold_spans:
+    - {file_path: fastapi/routing.py, start_line: 3613, end_line: 3614}
+  verified_by_me: false
+
+- id: issue-024
+  type: issue
+  split: test
+  source_issue: 280
+  question: "How do I add an example to a Pydantic model so that it shows in the docs?"
+  answer: "Put examples in json_schema_extra inside model_config."
+  gold_spans:
+    - {file_path: docs/en/docs/tutorial/schema-extra-example.md, start_line: 7, end_line: 17}
+  verified_by_me: false
+
+- id: issue-025
+  type: issue
+  split: test
+  source_issue: 5861
+  question: "Why do I get \"Invalid args for response field\" and how do I fix it?"
+  answer: "The return type is not a valid Pydantic type. Set response_model=None in the decorator."
+  gold_spans:
+    - {file_path: fastapi/utils.py, start_line: 47, end_line: 55}
+    - {file_path: docs/en/docs/tutorial/response-model.md, start_line: 201, end_line: 217}
+  verified_by_me: false
+
+
+# ---------- unanswerable: 16 more ----------
+
+- id: none-005
+  type: unanswerable
+  split: dev
+  source_issue: 270
+  question: "How do I write a class-based view by inheriting from FastAPI's BaseController?"
+  answer: "Refuse. There is no such class in the files."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-006
+  type: unanswerable
+  split: test
+  source_issue: 1907
+  question: "How do I turn on FastAPI's built-in liveness and readiness probe endpoints?"
+  answer: "Refuse. There is no such feature in the files."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-007
+  type: unanswerable
+  split: test
+  source_issue: 1752
+  question: "How do I set one timeout for all requests with app.timeout?"
+  answer: "Refuse. There is no such setting in the files."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-008
+  type: unanswerable
+  split: dev
+  question: "How do I turn on soft delete for my models in FastAPI?"
+  answer: "Refuse. The files do not cover soft delete."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-009
+  type: unanswerable
+  split: dev
+  question: "What is the default URL of FastAPI's built-in admin panel?"
+  answer: "Refuse. There is no admin panel in the files."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-010
+  type: unanswerable
+  split: dev
+  question: "How do I configure FastAPI's circuit breaker?"
+  answer: "Refuse. There is no circuit breaker in the files."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-011
+  type: unanswerable
+  split: dev
+  question: "How do I define a feature flag with FastAPI's FeatureFlag class?"
+  answer: "Refuse. There is no such class in the files."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-012
+  type: unanswerable
+  split: dev
+  question: "How long does a session last by default in FastAPI's SessionMiddleware?"
+  answer: "Refuse. The files do not mention SessionMiddleware."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-013
+  type: unanswerable
+  split: test
+  question: "What is the default value of the log_level argument of FastAPI()?"
+  answer: "Refuse. FastAPI() has no such argument in the files."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-014
+  type: unanswerable
+  split: test
+  question: "How does FastAPI store idempotency keys for POST requests?"
+  answer: "Refuse. There is no such feature in the files."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-015
+  type: unanswerable
+  split: test
+  question: "How do I add a CAPTCHA check with fastapi.security?"
+  answer: "Refuse. The files do not cover CAPTCHA."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-016
+  type: unanswerable
+  split: dev
+  question: "How do I generate a sitemap from my FastAPI routes?"
+  answer: "Refuse. The files do not cover sitemaps."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-017
+  type: unanswerable
+  split: dev
+  question: "How do I use permission_classes on a FastAPI route?"
+  answer: "Refuse. There is no such option in the files."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-018
+  type: unanswerable
+  split: test
+  question: "What is the default max_connections for a FastAPI WebSocket route?"
+  answer: "Refuse. There is no such setting in the files."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-019
+  type: unanswerable
+  split: dev
+  question: "How do I set redis_url so that FastAPI shares its cache between workers?"
+  answer: "Refuse. There is no such setting in the files."
+  gold_spans: []
+  verified_by_me: false
+
+- id: none-020
+  type: unanswerable
+  split: test
+  question: "What does the upload_dir setting of UploadFile do?"
+  answer: "Refuse. UploadFile has no such setting in the files."
+  gold_spans: []
+  verified_by_me: false

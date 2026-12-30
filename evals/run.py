@@ -1,6 +1,10 @@
 """Runs every golden question through search and saves the scores.
 
-Run it with:  python -m evals.run E0
+Run it with:       python -m evals.run E0
+At the very end:   python -m evals.run E0 test
+
+Normally it uses only the dev questions. The test questions stay hidden until
+the end, so that we cannot tune our search to fit them.
 
 It tests search only. No LLM is used, so it is free and needs no API key.
 """
@@ -58,16 +62,23 @@ def print_table(rows):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit("Give this version a name: python -m evals.run E0")
     name = sys.argv[1]
+    split = "dev"
+    if len(sys.argv) == 3:
+        if sys.argv[2] != "test":
+            sys.exit('The second word can only be "test".')
+        split = "test"
 
     config = load_config()
     questions = load_questions()
     check(questions, snapshot_folder(config))
 
     # Unanswerable questions have no correct chunk, so search cannot be scored.
-    answerable = [q for q in questions if q["type"] != "unanswerable"]
+    answerable = [
+        q for q in questions if q["split"] == split and q["type"] != "unanswerable"
+    ]
 
     search("warm up")  # loads the model, so it does not count in the first timing
     rows = [score_question(q) for q in answerable]
@@ -76,6 +87,7 @@ def main():
 
     result = {
         "name": name,
+        "split": split,
         "commit": config["repo"]["commit"],
         "golden_file": hashlib.sha256(GOLDEN_FILE.read_bytes()).hexdigest()[:12],
         "questions": len(rows),
@@ -87,7 +99,7 @@ def main():
         "rows": rows,
     }
     RESULTS_FOLDER.mkdir(exist_ok=True)
-    file = RESULTS_FOLDER / f"{name}.json"
+    file = RESULTS_FOLDER / f"{name}_{split}.json"
     file.write_text(json.dumps(result, indent=2), encoding="utf-8")
 
     print_table(rows)
