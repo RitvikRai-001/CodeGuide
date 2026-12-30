@@ -21,3 +21,11 @@
 - A cited range covers the whole chunk, not the exact lines.
 - We check that a cited source exists. We do not check that it proves the claim.
 - Functions can be cut in half.
+
+## Golden questions
+- Claude wrote the first 30 from the FastAPI files, without using our search.
+  A person must read the lines before a question is marked `verified_by_me`.
+- The five "issue" questions take their idea from the titles of real GitHub
+  issues. The answers come from the 0.170.2 files, not from the issue threads.
+- Known limit: some answers also appear in other places in FastAPI. We list the
+  best place, so a search that finds another correct place scores lower.

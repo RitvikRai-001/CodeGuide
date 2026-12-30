@@ -18,4 +18,6 @@ class Question(BaseModel):
 
 @app.post("/ask")
 def ask(body: Question):
-    return answer_question(body.question)
+    result = answer_question(body.question)
+    result.pop("llm_text", None)  # unchecked text is only for us, not for users
+    return result

@@ -21,6 +21,7 @@ def main():
             print(f"  [{s['label']}] {s['file_path']} lines {s['start_line']}-{s['end_line']}")
     else:
         print(f"Why: {result['reason']}")
+        print(f"What the LLM wrote (not checked): {result['llm_text'] or '(nothing)'}")
 
 
 if __name__ == "__main__":

@@ -9,12 +9,13 @@ from codeguide.config import load_config
 from codeguide.index import embed, qdrant_store
 
 
-def search(question):
+def search(question, limit=None):
+    """Return the closest chunks. Without a limit, use top_k from config.yaml."""
     config = load_config()
     client = qdrant_store.connect()
     vector = embed.embed_question(question)
     return qdrant_store.find_closest(
-        client, config["qdrant"]["collection"], vector, config["top_k"]
+        client, config["qdrant"]["collection"], vector, limit or config["top_k"]
     )
 
 

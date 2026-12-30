@@ -41,6 +41,8 @@ http://127.0.0.1:8000/docs
 
 To run the checks: `python -m pytest`
 
+To score the search on the golden questions: `python -m evals.run E0`
+
 ## If something goes wrong
 
 | Message | What to do |

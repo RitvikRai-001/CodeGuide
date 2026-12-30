@@ -71,3 +71,9 @@ def test_bad_answers_are_refused():
 
 def test_code_in_answer_is_not_mistaken_for_a_source():
     assert not check_answer("Use items[1].", [CHUNK])["answered"]
+
+
+def test_refusal_keeps_what_the_llm_wrote():
+    result = check_answer("x is 1.", [CHUNK])
+    assert result["llm_text"] == "x is 1."
+    assert "x is 1." not in result["answer"]

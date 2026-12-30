@@ -1,10 +1,13 @@
 """Saves chunks in Qdrant and searches them. Only this file talks to Qdrant."""
 
+from functools import lru_cache
+
 from qdrant_client import QdrantClient, models
 
 from codeguide.config import load_config
 
 
+@lru_cache  # connect once, then reuse the connection
 def connect():
     return QdrantClient(url=load_config()["qdrant"]["url"], timeout=60)
 
