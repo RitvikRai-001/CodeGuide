@@ -81,3 +81,14 @@
 - Decided before the run: only the 47 new questions count, with the same rule.
   E8 stays exactly as it is, and there is no third test.
 - If it passes, it must also not get worse on the 87 normal dev questions.
+
+## Training questions for fine-tuning
+
+- `finetune/pairs_v1.jsonl` has 1634 questions for 548 chunks, written by Claude.
+- Each chunk has up to 3 questions: clear, vague and other_words.
+- No chunk with a golden answer is used. Questions with the same meaning as a
+  golden question were removed too, first by shared words and then by hand.
+- split: train is for training. val is for choosing when to stop. All questions of
+  one chunk are in the same split. The golden questions stay only for the final score.
+- We save the place (file and lines), not the text. The text comes from our chunker,
+  so the model trains on exactly what we embed.
