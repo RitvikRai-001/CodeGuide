@@ -1,0 +1,293 @@
+# 47 more badly worded questions, all dev. They are the second test for E8.
+#
+# Each one is a twin of a dev question that has no twin in vague_v1.yaml.
+# The styles are the same as in that file: vague and other_words.
+#
+# Written by Claude after E8 was built, without running them through our search.
+# E8 must not be changed to fit them.
+
+# ---------- vague: 24 ----------
+
+- id: lookup-003-v
+  twin_of: lookup-003
+  split: dev
+  style: vague
+  question: "router prefix slash rules?"
+
+- id: lookup-006-v
+  twin_of: lookup-006
+  split: dev
+  style: vague
+  question: "api key missing, which auth header comes back?"
+
+- id: lookup-008-v
+  twin_of: lookup-008
+  split: dev
+  style: vague
+  question: "multipart package missing, what happens?"
+
+- id: lookup-018-v
+  twin_of: lookup-018
+  split: dev
+  style: vague
+  question: "fastapi command not working, standard extra not installed"
+
+- id: lookup-019-v
+  twin_of: lookup-019
+  split: dev
+  style: vague
+  question: "app.mcp() but no fastmcp installed"
+
+- id: lookup-028-v
+  twin_of: lookup-028
+  split: dev
+  style: vague
+  question: "default scope of a yield dependency?"
+
+- id: lookup-033-v
+  twin_of: lookup-033
+  split: dev
+  style: vague
+  question: "Query() on a path param, what happens?"
+
+- id: lookup-038-v
+  twin_of: lookup-038
+  split: dev
+  style: vague
+  question: "sse headers for no caching?"
+
+- id: docs-007-v
+  twin_of: docs-007
+  split: dev
+  style: vague
+  question: "close yield dependency earlier, before response"
+
+- id: docs-008-v
+  twin_of: docs-008
+  split: dev
+  style: vague
+  question: "return type and response_model both set, who wins?"
+
+- id: docs-016-v
+  twin_of: docs-016
+  split: dev
+  style: vague
+  question: "dependency but i dont need the value"
+
+- id: docs-017-v
+  twin_of: docs-017
+  split: dev
+  style: vague
+  question: "same dependency everywhere"
+
+- id: docs-019-v
+  twin_of: docs-019
+  split: dev
+  style: vague
+  question: "same header many times"
+
+- id: docs-028-v
+  twin_of: docs-028
+  split: dev
+  style: vague
+  question: "override lifespan dependency in test, when?"
+
+- id: multi-001-v
+  twin_of: multi-001
+  split: dev
+  style: vague
+  question: "are normal def functions run in threads?"
+
+- id: multi-003-v
+  twin_of: multi-003
+  split: dev
+  style: vague
+  question: "204 with an error message, does client see it?"
+
+- id: multi-009-v
+  twin_of: multi-009
+  split: dev
+  style: vague
+  question: "how does my return value become json?"
+
+- id: multi-011-v
+  twin_of: multi-011
+  split: dev
+  style: vague
+  question: "how do background tasks actually get run?"
+
+- id: multi-016-v
+  twin_of: multi-016
+  split: dev
+  style: vague
+  question: "oauth2 code flow, no token, what response?"
+
+- id: multi-022-v
+  twin_of: multi-022
+  split: dev
+  style: vague
+  question: "two routes same operation id?"
+
+- id: multi-023-v
+  twin_of: multi-023
+  split: dev
+  style: vague
+  question: "Form() without python-multipart?"
+
+- id: issue-004-v
+  twin_of: issue-004
+  split: dev
+  style: vague
+  question: "422 again, want to see what client sent"
+
+- id: issue-009-v
+  twin_of: issue-009
+  split: dev
+  style: vague
+  question: "pydantic model for query params?"
+
+- id: issue-016-v
+  twin_of: issue-016
+  split: dev
+  style: vague
+  question: "testclient broken in async test"
+
+# ---------- other_words: 23 ----------
+
+- id: lookup-009-w
+  twin_of: lookup-009
+  split: dev
+  style: other_words
+  question: "When does an exact money-style number come out as a whole number, and when with a decimal point?"
+
+- id: lookup-014-w
+  twin_of: lookup-014
+  split: dev
+  style: other_words
+  question: "How are the hidden fields that a database library adds left out when an object is made ready to send?"
+
+- id: lookup-016-w
+  twin_of: lookup-016
+  split: dev
+  style: other_words
+  question: "How is a message with many lines written when it is pushed live to the browser?"
+
+- id: lookup-022-w
+  twin_of: lookup-022
+  split: dev
+  style: other_words
+  question: "When two nested settings are merged and both hold a list, what happens to the lists?"
+
+- id: lookup-023-w
+  twin_of: lookup-023
+  split: dev
+  style: other_words
+  question: "Where can I get all the needed permissions as one piece of text?"
+
+- id: lookup-030-w
+  twin_of: lookup-030
+  split: dev
+  style: other_words
+  question: "What error comes when a helper that lives for the whole call relies on one that is cleaned up earlier?"
+
+- id: lookup-031-w
+  twin_of: lookup-031
+  split: dev
+  style: other_words
+  question: "What goes wrong when a helper that runs once at program start needs something that only exists for a single call?"
+
+- id: lookup-032-w
+  twin_of: lookup-032
+  split: dev
+  style: other_words
+  question: "If I do not say where an input comes from, how is that worked out?"
+
+- id: lookup-036-w
+  twin_of: lookup-036
+  split: dev
+  style: other_words
+  question: "Why does each object get its own name in the posted data once I ask for two of them?"
+
+- id: docs-023-w
+  twin_of: docs-023
+  split: dev
+  style: other_words
+  question: "How do I make the posted data sit under a name instead of being at the top?"
+
+- id: multi-002-w
+  twin_of: multi-002
+  split: dev
+  style: other_words
+  question: "When I swap a helper for a fake one, how does the fake one end up being called?"
+
+- id: multi-004-w
+  twin_of: multi-004
+  split: dev
+  style: other_words
+  question: "What happens if someone sends a username-and-password style login header where a token is expected?"
+
+- id: multi-006-w
+  twin_of: multi-006
+  split: dev
+  style: other_words
+  question: "How does it know which cleanup code to run first, the early kind or the late kind?"
+
+- id: multi-010-w
+  twin_of: multi-010
+  split: dev
+  style: other_words
+  question: "What goes wrong when my function gives back data of the wrong shape, and what details come with the error?"
+
+- id: multi-012-w
+  twin_of: multi-012
+  split: dev
+  style: other_words
+  question: "When do files that people send get closed, and what closes them?"
+
+- id: multi-015-w
+  twin_of: multi-015
+  split: dev
+  style: other_words
+  question: "How does a helper find out which permissions were asked for by the code that uses it?"
+
+- id: multi-017-w
+  twin_of: multi-017
+  split: dev
+  style: other_words
+  question: "What happens when the browser does not send the small saved value that holds the secret?"
+
+- id: multi-018-w
+  twin_of: multi-018
+  split: dev
+  style: other_words
+  question: "How does the name of the protected area get to the person whose login failed?"
+
+- id: multi-020-w
+  twin_of: multi-020
+  split: dev
+  style: other_words
+  question: "How does it keep a live feed going when there is nothing new to send?"
+
+- id: multi-024-w
+  twin_of: multi-024
+  split: dev
+  style: other_words
+  question: "How can an error about bad data tell me where in my own files the function is?"
+
+- id: issue-012-w
+  twin_of: issue-012
+  split: dev
+  style: other_words
+  question: "How do I hand settings to my program so that I can swap them when checking my code?"
+
+- id: issue-020-w
+  twin_of: issue-020
+  split: dev
+  style: other_words
+  question: "The page that lists my endpoints stays blank because our network blocks outside files. How do I load them from somewhere else?"
+
+- id: issue-022-w
+  twin_of: issue-022
+  split: dev
+  style: other_words
+  question: "If my old-style database code is slow, does everyone else have to wait?"

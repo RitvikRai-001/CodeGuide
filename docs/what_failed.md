@@ -103,3 +103,16 @@ so it missed by one question. We did not change the rule after seeing this.
 **What is still missing:** for 7 of the 40 questions no correct chunk is in the
 top 50 (it was 15 with E2). Some of these have good rewrites, so for them the
 wording is probably not the problem.
+
+### E8, second test (inconclusive again, not adopted)
+
+**Result on 47 new questions:** recall@5 rose from 0.277 to 0.340. 3 questions
+got better and 0 got worse. We need 5, so E2 stays.
+
+**Both tests together (87 questions):** 7 better, 0 worse, and recall@5 went from
+0.345 to 0.425. This would pass the rule, but we had decided before the run that
+only the new questions count. So it is a good sign, not a verdict.
+
+**What we learned about our rule:** "5 more wins than losses" was made for 87
+questions. With 40 or 47 questions it is much harder to reach. Next time we make
+the test big enough before we run it.

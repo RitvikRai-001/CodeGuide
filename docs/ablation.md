@@ -35,3 +35,13 @@ compare these rows with the table above, because the questions are different.
 
 E7 was not finished on the 87 normal questions. The connection to the LLM
 dropped, and E7 had already missed its target here.
+
+## Second test for E8
+
+47 new badly worded dev questions from `evals/golden/vague_v2.yaml`. They are
+harder, so do not compare these rows with the tables above.
+
+| Version | Recall@5 | Recall@50 | MRR | nDCG@10 | Coverage@4k | Slow search (p95) | Verdict |
+|---|---|---|---|---|---|---|---|
+| E2 | 0.277 | 0.539 | 0.188 | 0.213 | 0.430 | 0.14s | Best so far |
+| E8 | 0.340 | 0.723 | 0.280 | 0.289 | 0.512 | 1.32s | Inconclusive (3 better, 0 worse, needs 5) |

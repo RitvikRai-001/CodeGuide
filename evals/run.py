@@ -2,6 +2,7 @@
 
 Run it with:       python -m evals.run E0
 Badly worded ones: python -m evals.run E0 vague
+                   python -m evals.run E0 vague2
 At the very end:   python -m evals.run E0 test
                    python -m evals.run E0 vague_test
 
@@ -29,6 +30,7 @@ from evals import metrics
 from evals.check_golden import (
     GOLDEN_FILE,
     VAGUE_FILE,
+    VAGUE_FILE_2,
     check,
     load_questions,
     load_vague_questions,
@@ -36,7 +38,7 @@ from evals.check_golden import (
 
 RESULTS_FOLDER = PROJECT_FOLDER / "evals" / "results"
 CANDIDATES = 50
-TESTS = ["dev", "vague", "test", "vague_test"]
+TESTS = ["dev", "vague", "vague2", "test", "vague_test"]
 SCORES = ["recall@5", "recall@50", "mrr", "ndcg@10", "coverage@4k"]
 
 
@@ -45,8 +47,9 @@ def get_questions(test):
     questions = load_questions()
     files = GOLDEN_FILE.read_bytes()
     if test.startswith("vague"):
-        questions = load_vague_questions()
-        files += VAGUE_FILE.read_bytes()
+        file = VAGUE_FILE_2 if test == "vague2" else VAGUE_FILE
+        questions = load_vague_questions(file)
+        files += file.read_bytes()
 
     split = "test" if test.endswith("test") else "dev"
     # Unanswerable questions have no correct chunk, so search cannot be scored.

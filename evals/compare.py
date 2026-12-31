@@ -1,6 +1,9 @@
 """Compares a new version with the one it must beat, and gives a verdict.
 
 Run it with:  python -m evals.compare E1
+
+It uses the questions named in test_on in config.yaml. To see the scores on
+other questions:  python -m evals.compare E8 vague
 """
 
 import json
@@ -77,7 +80,7 @@ def decide(gate_result, problems):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit("Say which version to check: python -m evals.compare E1")
     use_version(sys.argv[1])
     config = load_config()
@@ -85,6 +88,8 @@ def main():
         sys.exit("This version has nothing to beat.")
 
     test = config.get("test_on", "dev")
+    if len(sys.argv) == 3:
+        test = sys.argv[2]
     old, new = find_pair(config, test)
 
     print(f"\nDecided on the {test} questions ({len(new['rows'])}).")

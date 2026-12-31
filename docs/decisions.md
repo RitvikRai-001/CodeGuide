@@ -73,3 +73,11 @@
   running it.
 - LLM replies are saved, so a test gives the same scores every time. The time of
   the first reply is still counted.
+
+## A second test for E8
+
+- On the first 40 badly worded questions, E8 had 4 wins and 0 losses. It needs 5.
+- We do not lower the rule. We test E8 again on 47 new questions (`vague_v2.yaml`).
+- Decided before the run: only the 47 new questions count, with the same rule.
+  E8 stays exactly as it is, and there is no third test.
+- If it passes, it must also not get worse on the 87 normal dev questions.

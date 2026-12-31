@@ -13,6 +13,7 @@ from codeguide.config import PROJECT_FOLDER, load_config, snapshot_folder
 
 GOLDEN_FILE = PROJECT_FOLDER / "evals" / "golden" / "questions_v1.yaml"
 VAGUE_FILE = PROJECT_FOLDER / "evals" / "golden" / "vague_v1.yaml"
+VAGUE_FILE_2 = PROJECT_FOLDER / "evals" / "golden" / "vague_v2.yaml"
 TYPES = ["single_file", "docs", "multi_hop", "issue", "unanswerable"]
 
 
@@ -20,11 +21,11 @@ def load_questions():
     return yaml.safe_load(GOLDEN_FILE.read_text(encoding="utf-8"))
 
 
-def load_vague_questions():
+def load_vague_questions(file=VAGUE_FILE):
     """The badly worded twins. Each one gets the proof lines of its original."""
     originals = {q["id"]: q for q in load_questions()}
     questions = []
-    for twin in yaml.safe_load(VAGUE_FILE.read_text(encoding="utf-8")):
+    for twin in yaml.safe_load(file.read_text(encoding="utf-8")):
         original = originals[twin["twin_of"]]
         if twin["split"] != original["split"]:
             raise ValueError(f"{twin['id']}: must have the same split as its original")

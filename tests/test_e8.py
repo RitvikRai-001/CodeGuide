@@ -9,6 +9,7 @@ from codeguide import config, llm_cache
 from codeguide.retrieve import rewrite, search
 from codeguide.retrieve.rewrite import join_questions, read_rewrites
 from evals import compare
+from evals.check_golden import VAGUE_FILE_2, load_vague_questions
 
 
 @pytest.fixture
@@ -85,10 +86,10 @@ def test_normal_questions_are_skipped_after_a_miss(tmp_path, monkeypatch, capsys
     rows = [{"id": str(i), "type": "vague", **scores} for i in range(10)]
     for name in ("E2", "E8"):
         result = {
-            "name": name, "commit": "c", "golden_file": "g", "split": "vague",
+            "name": name, "commit": "c", "golden_file": "g", "split": "vague2",
             "average": scores, "rows": rows, "p95_seconds": 1.0,
         }
-        (tmp_path / f"{name}_vague.json").write_text(json.dumps(result))
+        (tmp_path / f"{name}_vague2.json").write_text(json.dumps(result))
     monkeypatch.setattr(compare, "RESULTS_FOLDER", tmp_path)
     monkeypatch.setattr(sys, "argv", ["compare", "E8"])
     compare.main()
@@ -96,3 +97,12 @@ def test_normal_questions_are_skipped_after_a_miss(tmp_path, monkeypatch, capsys
     printed = capsys.readouterr().out
     assert "not needed" in printed
     assert "VERDICT: REJECT" in printed
+
+
+def test_new_vague_questions():
+    first = load_vague_questions()
+    new = load_vague_questions(VAGUE_FILE_2)
+    assert len(new) == 47
+    assert all(q["split"] == "dev" and q["gold_spans"] for q in new)
+    # No question is used in both tests.
+    assert not {q["twin_of"] for q in first} & {q["twin_of"] for q in new}
