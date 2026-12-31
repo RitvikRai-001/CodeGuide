@@ -9,6 +9,8 @@ from codeguide.config import load_config
 from codeguide.index import embed, qdrant_store
 from codeguide.index.bm25 import question_weights
 from codeguide.index.words import get_words
+from codeguide.retrieve.expand import add_extra_words, get_extra_terms
+from codeguide.retrieve.join import join_by_score
 from codeguide.retrieve.rerank import rerank
 
 
@@ -37,6 +39,9 @@ def find_chunks(question, limit, config):
         return qdrant_store.find_by_meaning(client, name, dense, limit)
 
     weights = question_weights(get_words(question, config["words"]))
+    if config.get("expand"):
+        extra_words = get_words(" ".join(get_extra_terms(question)), config["words"])
+        weights = add_extra_words(weights, question_weights(extra_words))
     sparse_name = f"bm25_{config['words']}"
 
     if kind == "bm25":
@@ -52,7 +57,16 @@ def find_chunks(question, limit, config):
             limit,
             config["candidates"],
             config["rrf_k"],
+            config["rrf_weights"],
         )
+    elif kind == "weighted":
+        dense = embed.embed_question(question)
+        how_many = config["candidates"]
+        by_meaning = qdrant_store.find_by_meaning(client, name, dense, how_many)
+        by_words = qdrant_store.find_by_words(
+            client, name, weights, sparse_name, how_many
+        )
+        return join_by_score(by_meaning, by_words, config["meaning_share"], limit)
     else:
         raise ValueError(f"Unknown search: {kind}")
 

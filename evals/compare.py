@@ -17,10 +17,10 @@ MAX_DROP_RECALL = 0.01   # recall@5 over all questions may not drop more
 MAX_DROP_TYPE = 0.10     # recall@5 of one question type may not drop more
 
 
-def load_result(name):
-    file = RESULTS_FOLDER / f"{name}_dev.json"
+def load_result(name, test):
+    file = RESULTS_FOLDER / f"{name}_{test}.json"
     if not file.exists():
-        sys.exit(f"No result for {name}. Run: python -m evals.run {name}")
+        sys.exit(f"No result for {name}. Run: python -m evals.run {name} {test}")
     return json.loads(file.read_text(encoding="utf-8"))
 
 
@@ -59,6 +59,14 @@ def find_problems(old, new):
     return problems
 
 
+def find_pair(config, test):
+    """Load the results of both versions for one test."""
+    old = load_result(config["beat"], test)
+    new = load_result(config["version"], test)
+    check_same_test(old, new)
+    return old, new
+
+
 def decide(gate_result, problems):
     if gate_result == "FAIL" or problems:
         return "REJECT"
@@ -76,11 +84,11 @@ def main():
     if "beat" not in config:
         sys.exit("This version has nothing to beat.")
 
-    old = load_result(config["beat"])
-    new = load_result(config["version"])
-    check_same_test(old, new)
+    test = config.get("test_on", "dev")
+    old, new = find_pair(config, test)
 
-    print(f"\n{'':<14}{old['name']:>8}{new['name']:>8}{'change':>9}")
+    print(f"\nDecided on the {test} questions ({len(new['rows'])}).")
+    print(f"{'':<14}{old['name']:>8}{new['name']:>8}{'change':>9}")
     for score in SCORES:
         before, after = old["average"][score], new["average"][score]
         mark = "  <- main score" if score == config["main_score"] else ""
@@ -93,6 +101,13 @@ def main():
     print(f"\nOn the main score: {better} questions better, {worse} worse.")
 
     problems = find_problems(old, new)
+    if test != "dev":
+        # It must not get worse on the normal questions either.
+        normal_old, normal_new = find_pair(config, "dev")
+        change = normal_new["average"]["recall@5"] - normal_old["average"]["recall@5"]
+        print(f"On the normal questions, recall@5 changed by {change:+.3f}.")
+        for problem in find_problems(normal_old, normal_new):
+            problems.append(f"normal questions: {problem}")
     for problem in problems:
         print(f"Problem: {problem}")
 

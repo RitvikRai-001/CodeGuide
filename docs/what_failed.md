@@ -35,3 +35,34 @@ recall@5 before the run, so E3 stays rejected.
 
 **Next:** a reranker fixes order, and E3 gives it more correct chunks to work
 with. E4 tests that.
+
+## E4: reranker (one rejected, one inconclusive)
+
+**bge-reranker-base:** recall@5 fell to 0.596, and a search took 13 seconds,
+sometimes 29. It is worse and much too slow on this laptop.
+
+**Small MiniLM reranker:** recall@5 rose from 0.661 to 0.674, but 9 questions
+got better and 9 got worse. That could be luck, so it stays off.
+
+**BM25 did help the reranker.** With the same small reranker, hybrid search
+scored 0.674 and dense search alone 0.621 (8 questions better, 2 worse).
+
+**A possible reason the rerankers did not help more:** they were trained on
+normal text, not on code. They were weaker on code questions than on docs.
+
+**Next:** change how RRF joins the two lists, so that a chunk which one search
+ranks very high is not pushed down.
+
+## E11: better ways to join dense and BM25 (all rejected, one is a tie)
+
+- **RRF with k = 2:** recall@5 0.649. Better than k = 61 (0.611), still below E2.
+- **Scores joined 50/50:** recall@5 0.628.
+- **Scores joined 70/30:** recall@5 0.667 against 0.661. 1 question better and 1
+  worse, so it is a tie. The other scores went up: MRR from 0.518 to 0.562 and
+  coverage@4k from 0.705 to 0.766.
+
+**What we learned:** BM25 helps as a small partner next to the meaning search,
+not as an equal one. How the lists are joined matters a lot.
+
+**Decision:** recall@5 was the score we chose, so E2 stays the best version.
+70/30 is the join we use in later tests that need BM25.

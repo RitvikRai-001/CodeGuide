@@ -83,11 +83,15 @@ def find_by_words(client, name, weights, sparse_name, limit):
     return to_chunks(result)
 
 
-def find_by_both(client, name, dense, weights, sparse_name, limit, candidates, rrf_k):
+def find_by_both(
+    client, name, dense, weights, sparse_name, limit, candidates, rrf_k, rrf_weights
+):
     """Run both searches, then join the two lists with RRF.
 
     RRF looks only at the rank in each list, not at the scores. That is why we
     can mix them: a cosine score and a BM25 score mean different things.
+
+    rrf_weights says how much each list counts: [meaning, words].
     """
     result = client.query_points(
         name,
@@ -97,7 +101,7 @@ def find_by_both(client, name, dense, weights, sparse_name, limit, candidates, r
                 query=to_sparse(weights), using=sparse_name, limit=candidates
             ),
         ],
-        query=models.RrfQuery(rrf=models.Rrf(k=rrf_k)),
+        query=models.RrfQuery(rrf=models.Rrf(k=rrf_k, weights=rrf_weights)),
         limit=limit,
         with_payload=True,
     )

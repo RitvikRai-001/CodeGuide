@@ -1,0 +1,377 @@
+# 60 badly worded questions: 40 dev and 20 test.
+#
+# Each one is a twin of a question in questions_v1.yaml. It asks for the same
+# thing, so it has the same proof lines. Only the wording is worse.
+#
+# style: vague       = short and lazy, like people really type
+#        other_words = everyday words instead of the words used in the code
+#
+# Written by Claude without running them through our search first.
+
+# ---------- dev, vague: 20 ----------
+
+- id: lookup-001-v
+  twin_of: lookup-001
+  split: dev
+  style: vague
+  question: "what happens if no token is sent?"
+
+- id: lookup-007-v
+  twin_of: lookup-007
+  split: dev
+  style: vague
+  question: "client sent bad json, what error?"
+
+- id: docs-001-v
+  twin_of: docs-001
+  split: dev
+  style: vague
+  question: "run something after responding"
+
+- id: docs-002-v
+  twin_of: docs-002
+  split: dev
+  style: vague
+  question: "which middleware goes first?"
+
+- id: docs-004-v
+  twin_of: docs-004
+  split: dev
+  style: vague
+  question: "fake stuff in tests"
+
+- id: docs-006-v
+  twin_of: docs-006
+  split: dev
+  style: vague
+  question: "hide the api docs"
+
+- id: docs-012-v
+  twin_of: docs-012
+  split: dev
+  style: vague
+  question: "upload many files"
+
+- id: docs-013-v
+  twin_of: docs-013
+  split: dev
+  style: vague
+  question: "protect a bunch of routes"
+
+- id: docs-024-v
+  twin_of: docs-024
+  split: dev
+  style: vague
+  question: "partial update how"
+
+- id: docs-027-v
+  twin_of: docs-027
+  split: dev
+  style: vague
+  question: "async tests?"
+
+- id: docs-029-v
+  twin_of: docs-029
+  split: dev
+  style: vague
+  question: "request too big, how to stop it"
+
+- id: docs-035-v
+  twin_of: docs-035
+  split: dev
+  style: vague
+  question: "send back a web page"
+
+- id: issue-001-v
+  twin_of: issue-001
+  split: dev
+  style: vague
+  question: "cors error with cookies"
+
+- id: issue-005-v
+  twin_of: issue-005
+  split: dev
+  style: vague
+  question: "serve static stuff"
+
+- id: issue-006-v
+  twin_of: issue-006
+  split: dev
+  style: vague
+  question: "return nothing from an endpoint"
+
+- id: issue-013-v
+  twin_of: issue-013
+  split: dev
+  style: vague
+  question: "how to debug my app"
+
+- id: issue-017-v
+  twin_of: issue-017
+  split: dev
+  style: vague
+  question: "password is showing in the response"
+
+- id: issue-021-v
+  twin_of: issue-021
+  split: dev
+  style: vague
+  question: "db session per request"
+
+- id: multi-005-v
+  twin_of: multi-005
+  split: dev
+  style: vague
+  question: "where does the 422 come from?"
+
+- id: multi-021-v
+  twin_of: multi-021
+  split: dev
+  style: vague
+  question: "docs page is gone after I turned openapi off, why?"
+
+# ---------- dev, other_words: 20 ----------
+
+- id: lookup-002-w
+  twin_of: lookup-002
+  split: dev
+  style: other_words
+  question: "Which HTTP replies must be sent empty, with no content?"
+
+- id: lookup-004-w
+  twin_of: lookup-004
+  split: dev
+  style: other_words
+  question: "How does each endpoint get its unique name in the generated API description?"
+
+- id: lookup-005-w
+  twin_of: lookup-005
+  split: dev
+  style: other_words
+  question: "What happens when the username and password text is garbled and cannot be decoded?"
+
+- id: lookup-015-w
+  twin_of: lookup-015
+  split: dev
+  style: other_words
+  question: "Can one live event carry both a normal value and ready-made text?"
+
+- id: lookup-017-w
+  twin_of: lookup-017
+  split: dev
+  style: other_words
+  question: "How does the server keep a quiet live connection from being closed?"
+
+- id: lookup-024-w
+  twin_of: lookup-024
+  split: dev
+  style: other_words
+  question: "Where in the link does the secret access code come from?"
+
+- id: lookup-034-w
+  twin_of: lookup-034
+  split: dev
+  style: other_words
+  question: "How can it tell that someone submitted the upload box without choosing anything?"
+
+- id: lookup-037-w
+  twin_of: lookup-037
+  split: dev
+  style: other_words
+  question: "What happens to numbers that are not real numbers when live data is sent?"
+
+- id: docs-003-w
+  twin_of: docs-003
+  split: dev
+  style: other_words
+  question: "How can one part of the link hold a whole folder location?"
+
+- id: docs-005-w
+  twin_of: docs-005
+  split: dev
+  style: other_words
+  question: "My database driver is old and blocks. How should I write my route?"
+
+- id: docs-018-w
+  twin_of: docs-018
+  split: dev
+  style: other_words
+  question: "The names in my request metadata get dashes by themselves. How do I stop that?"
+
+- id: docs-020-w
+  twin_of: docs-020
+  split: dev
+  style: other_words
+  question: "What can people type in the link for yes or no?"
+
+- id: docs-022-w
+  twin_of: docs-022
+  split: dev
+  style: other_words
+  question: "How do I put one plain value in the posted data and not in the link?"
+
+- id: docs-026-w
+  twin_of: docs-026
+  split: dev
+  style: other_words
+  question: "How do I notice that a chat user closed their browser tab?"
+
+- id: issue-002-w
+  twin_of: issue-002
+  split: dev
+  style: other_words
+  question: "The wrong function answers because two links look alike. How do I fix that?"
+
+- id: issue-003-w
+  twin_of: issue-003
+  split: dev
+  style: other_words
+  question: "How do I open one shared connection when the program begins and close it when it ends?"
+
+- id: issue-008-w
+  twin_of: issue-008
+  split: dev
+  style: other_words
+  question: "Why can I not upload a picture together with structured data?"
+
+- id: issue-011-w
+  twin_of: issue-011
+  split: dev
+  style: other_words
+  question: "How do I make a reusable check that I can set up with different values?"
+
+- id: issue-018-w
+  twin_of: issue-018
+  split: dev
+  style: other_words
+  question: "How do I let people pick only from a fixed list?"
+
+- id: multi-013-w
+  twin_of: multi-013
+  split: dev
+  style: other_words
+  question: "How does it stop slow setup and cleanup code from freezing everything else?"
+
+# ---------- test, vague: 10 ----------
+
+- id: docs-009-v
+  twin_of: docs-009
+  split: test
+  style: vague
+  question: "too many empty fields in my response"
+
+- id: docs-011-v
+  twin_of: docs-011
+  split: test
+  style: vague
+  question: "file upload not required"
+
+- id: docs-021-v
+  twin_of: docs-021
+  split: test
+  style: vague
+  question: "make a param mandatory"
+
+- id: docs-025-v
+  twin_of: docs-025
+  split: test
+  style: vague
+  question: "env file settings"
+
+- id: docs-032-v
+  twin_of: docs-032
+  split: test
+  style: vague
+  question: "get user ip"
+
+- id: docs-033-v
+  twin_of: docs-033
+  split: test
+  style: vague
+  question: "responses are too large, compress them?"
+
+- id: issue-010-v
+  twin_of: issue-010
+  split: test
+  style: vague
+  question: "message everyone in the chat"
+
+- id: issue-014-v
+  twin_of: issue-014
+  split: test
+  style: vague
+  question: "how many workers in docker"
+
+- id: issue-024-v
+  twin_of: issue-024
+  split: test
+  style: vague
+  question: "example data in docs"
+
+- id: multi-007-v
+  twin_of: multi-007
+  split: test
+  style: vague
+  question: "invalid json, what does the client get?"
+
+# ---------- test, other_words: 10 ----------
+
+- id: lookup-010-w
+  twin_of: lookup-010
+  split: test
+  style: other_words
+  question: "How is a length of time written in the output?"
+
+- id: lookup-026-w
+  twin_of: lookup-026
+  split: test
+  style: other_words
+  question: "How does it find the placeholders inside a link?"
+
+- id: lookup-039-w
+  twin_of: lookup-039
+  split: test
+  style: other_words
+  question: "What is sent back if someone uses the wrong verb, like POST instead of GET?"
+
+- id: docs-010-w
+  twin_of: docs-010
+  split: test
+  style: other_words
+  question: "Why not read the whole upload into memory at once?"
+
+- id: docs-014-w
+  twin_of: docs-014
+  split: test
+  style: other_words
+  question: "How can I offer the same endpoints at two different addresses?"
+
+- id: docs-015-w
+  twin_of: docs-015
+  split: test
+  style: other_words
+  question: "How do I stop a shared helper from being remembered within one call?"
+
+- id: docs-031-w
+  twin_of: docs-031
+  split: test
+  style: other_words
+  question: "How do I store something in the visitor's browser and still return data?"
+
+- id: issue-015-w
+  twin_of: issue-015
+  split: test
+  style: other_words
+  question: "My server sits behind another one that cuts off the start of the link. What do I set?"
+
+- id: multi-014-w
+  twin_of: multi-014
+  split: test
+  style: other_words
+  question: "How does it avoid doing the same shared work twice for one call?"
+
+- id: multi-025-w
+  twin_of: multi-025
+  split: test
+  style: other_words
+  question: "If I catch every crash myself, where does my code run?"

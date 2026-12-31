@@ -55,3 +55,21 @@
 - We rerank 20 chunks, not 50, and start with bge-reranker-base instead of the
   larger bge-reranker-v2-m3, because this laptop has no fast graphics card set
   up and our limit is 3 seconds.
+- E11 tries three ways to join the lists: RRF with k = 2, and adding the scores
+  with 50% or 70% for meaning. We fixed these three before running them, because
+  trying many settings on the same questions sooner or later finds a lucky one.
+- We do not use the weights of RRF with k = 61. Qdrant divides the rank by the
+  weight, which changes almost nothing when k is large.
+- If more than one passes, we take the one with the best recall@5.
+
+## Query transformation (Phase 5)
+- We do E7 before Phase 4, because it is the next real chance for BM25.
+- `vague_v1.yaml` has 60 badly worded twins of golden questions: 40 dev, 20 test.
+  Clear questions cannot show if query expansion helps.
+- E7 is decided by recall@5 on the 40 vague dev questions, and it must not get
+  worse on the 87 normal ones. We chose this before running it.
+- With only 40 questions, only a big gain can pass.
+- Extra words count half as much as the user's own words. We fixed this before
+  running it.
+- LLM replies are saved, so a test gives the same scores every time. The time of
+  the first reply is still counted.

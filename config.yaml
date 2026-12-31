@@ -28,12 +28,20 @@ version: E2
 # old ones stay and can be tested again.
 #   chunker:    how files are cut. naive = by size, structure = by function
 #   header:     true = add the file and name on top of each chunk when embedding
-#   search:     dense = by meaning, bm25 = by exact words, hybrid = both
+#   search:     dense = by meaning, bm25 = by exact words,
+#               hybrid = both, joined by rank (RRF)
+#               weighted = both, joined by score
+#   meaning_share: for weighted. 0.7 = 70% meaning and 30% words
+#   rrf_k:      small = the top ranks count much more. large = ranks count alike
+#   rrf_weights: how much say each search has: [meaning, words].
+#                In Qdrant they only matter when rrf_k is small.
 #   reranker:   a model that reads question and chunk together and reorders them
 #   rerank_top: how many chunks it reorders. More is better but slower
 #   words:      how BM25 cuts text into words. plain, or code (splits names)
+#   expand:     true = an LLM adds related words, only for BM25
 #   beat:       the version it must beat
 #   main_score: the score that decides. We choose it BEFORE seeing the results.
+#   test_on:    which questions decide. Normally dev. vague = badly worded ones
 versions:
   E0:
     chunker: naive
@@ -88,6 +96,37 @@ versions:
     rerank_top: 20
     beat: E2
     main_score: recall@5
+  # E11 changes only how the two lists are joined. No other tries after these.
+  E11_k2:                  # the top ranks of each list count much more
+    collection: e3_hybrid
+    search: hybrid
+    words: code
+    rrf_k: 2
+    beat: E2
+    main_score: recall@5
+  E11_s50:                 # join by score: 50% meaning, 50% words
+    collection: e3_hybrid
+    search: weighted
+    words: code
+    meaning_share: 0.5
+    beat: E2
+    main_score: recall@5
+  E11_s70:                 # join by score: 70% meaning, 30% words
+    collection: e3_hybrid
+    search: weighted
+    words: code
+    meaning_share: 0.7
+    beat: E2
+    main_score: recall@5
+  E7:                      # query expansion, on top of the 70/30 join
+    collection: e3_hybrid
+    search: weighted
+    words: code
+    meaning_share: 0.7
+    expand: true
+    beat: E2
+    main_score: recall@5
+    test_on: vague
   E4_dense:                # only to see if hybrid helps the reranker
     collection: e3_hybrid
     search: dense
@@ -108,6 +147,7 @@ qdrant:
 # Our notes say k = 60. Qdrant counts ranks from 0, so there it is 61.
 candidates: 50
 rrf_k: 61
+rrf_weights: [1, 1]
 
 # How many chunks the LLM gets to read.
 top_k: 8

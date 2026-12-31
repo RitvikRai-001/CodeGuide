@@ -58,7 +58,7 @@ def test_hybrid_search_joins_both_lists():
     by_meaning = store.find_by_meaning(client, "test", [1.0, 0.0], 4)
     by_words = store.find_by_words(client, "test", question, "bm25_code", 4)
     both = store.find_by_both(
-        client, "test", [1.0, 0.0], question, "bm25_code", 4, 50, 61
+        client, "test", [1.0, 0.0], question, "bm25_code", 4, 50, 61, [1, 1]
     )
     assert by_meaning[0]["content"] == "alpha name"
     assert [c["content"] for c in by_words] == ["beta exactname"]
