@@ -67,7 +67,7 @@ not as an equal one. How the lists are joined matters a lot.
 **Decision:** recall@5 was the score we chose, so E2 stays the best version.
 70/30 is the join we use in later tests that need BM25.
 
-## E7: query expansion (inconclusive, not adopted)
+## E7: query expansion (rejected: gain too small, and too slow)
 
 **What we tried:** an LLM adds up to 6 related words, only for BM25.
 
@@ -87,3 +87,19 @@ FastAPI. The LLM gave general words, and some from Django ("request.FILES",
 
 **Next:** give the LLM the name FastAPI, and let the meaning search use the new
 wording too. That is E8, multi-query.
+
+## E8: multi-query (inconclusive, very close)
+
+**What we tried:** a small LLM writes the question again in 3 ways, using the
+words of FastAPI. Dense search and BM25 both search with every rewrite.
+
+**Result on the 40 badly worded questions:** recall@5 rose from 0.425 to 0.525.
+4 questions got better and 0 got worse. Our rule needs 5 more wins than losses,
+so it missed by one question. We did not change the rule after seeing this.
+
+**What got better:** every score went up. Recall in the top 50 rose from 0.600 to
+0.804. Slow searches took 2.08s, which is under our limit of 3s.
+
+**What is still missing:** for 7 of the 40 questions no correct chunk is in the
+top 50 (it was 15 with E2). Some of these have good rewrites, so for them the
+wording is probably not the problem.

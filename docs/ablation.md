@@ -30,7 +30,8 @@ compare these rows with the table above, because the questions are different.
 |---|---|---|---|---|---|---|---|
 | E2 | The version to beat | 0.425 | 0.600 | 0.308 | 0.339 | 0.547 | Best so far |
 | E11_s70 | Hybrid, scores joined 70/30 | 0.400 | 0.600 | 0.313 | 0.348 | 0.586 | Only to explain E7 |
-| E7 | E11_s70 + related words from an LLM | 0.450 | 0.733 | 0.349 | 0.378 | 0.596 | Inconclusive (against E2) |
+| E7 | E11_s70 + related words from an LLM | 0.450 | 0.733 | 0.349 | 0.378 | 0.596 | Rejected (gain too small, and too slow) |
+| E8 | E11_s70 + 3 rewrites of the question | 0.525 | 0.804 | 0.392 | 0.427 | 0.645 | Inconclusive (4 better, 0 worse, needs 5) |
 
 E7 was not finished on the 87 normal questions. The connection to the LLM
 dropped, and E7 had already missed its target here.

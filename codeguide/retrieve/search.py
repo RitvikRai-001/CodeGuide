@@ -12,6 +12,7 @@ from codeguide.index.words import get_words
 from codeguide.retrieve.expand import add_extra_words, get_extra_terms
 from codeguide.retrieve.join import join_by_score
 from codeguide.retrieve.rerank import rerank
+from codeguide.retrieve.rewrite import get_rewrites, join_questions
 
 
 def search(question, limit=None):
@@ -19,13 +20,23 @@ def search(question, limit=None):
     config = load_config()
     limit = limit or config["top_k"]
 
-    if "reranker" not in config:
+    if "rewrites" in config:
+        return find_with_rewrites(question, config)[:limit]
+    elif "reranker" not in config:
         return find_chunks(question, limit, config)
 
     # The reranker needs more chunks than we return, so that it has a choice.
     how_many = config["rerank_top"]
     chunks = find_chunks(question, max(limit, how_many), config)
     return rerank(question, chunks, config["reranker"], how_many)[:limit]
+
+
+def find_with_rewrites(question, config):
+    """Search with the user's question and with each rewrite, then join."""
+    how_many = 2 * config["candidates"]  # keep all chunks from both searches
+    own = find_chunks(question, how_many, config)
+    others = [find_chunks(r, how_many, config) for r in get_rewrites(question)]
+    return join_questions(own, others, config["own_share"])
 
 
 def find_chunks(question, limit, config):

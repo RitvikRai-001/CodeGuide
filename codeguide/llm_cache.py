@@ -27,14 +27,17 @@ MAX_TRIES = 15
 time_to_add = 0.0
 
 
-def ask_with_cache(messages):
+def ask_with_cache(messages, llm=None):
     global time_to_add
     config = load_config()
-    model = config["llm_options"][config["llm"]]["model"]
+    options = config["llm_options"][llm or config["llm"]]
 
-    # The file name depends on the model and the full message. If either
-    # changes, we ask again.
-    key = json.dumps([model, messages])
+    # The file name depends on the model, its settings and the full message.
+    # If any of them changes, we ask again.
+    parts = [options["model"], messages]
+    if "reasoning_effort" in options:
+        parts.append(options["reasoning_effort"])
+    key = json.dumps(parts)
     file = CACHE_FOLDER / (hashlib.sha256(key.encode("utf-8")).hexdigest() + ".json")
 
     if file.exists():
@@ -42,20 +45,20 @@ def ask_with_cache(messages):
         time_to_add += saved["seconds"]
         return saved["text"]
 
-    text, seconds = ask_and_wait(messages)
+    text, seconds = ask_and_wait(messages, llm)
     CACHE_FOLDER.mkdir(parents=True, exist_ok=True)
     data = {"text": text, "seconds": seconds}
     file.write_text(json.dumps(data), encoding="utf-8")
     return text
 
 
-def ask_and_wait(messages):
+def ask_and_wait(messages, llm=None):
     """Ask the LLM. If it is busy or the connection drops, wait and try again."""
     global time_to_add
     for _ in range(MAX_TRIES):
         start = time.perf_counter()
         try:
-            text = ask_llm(messages, max_retries=0)
+            text = ask_llm(messages, max_retries=0, llm=llm)
             return text, time.perf_counter() - start
         except RateLimitError:
             print(f"    Too many LLM requests. Waiting {WAIT_SECONDS} seconds...")

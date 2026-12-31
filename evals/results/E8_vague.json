@@ -1,0 +1,925 @@
+{
+  "name": "E8",
+  "split": "vague",
+  "commit": "86ea601667aad411a5a55214bcd709d0b93fa099",
+  "golden_file": "e89fa5f2daf7",
+  "questions": 40,
+  "verified_questions": 16,
+  "config": {
+    "repo": {
+      "owner": "fastapi",
+      "name": "fastapi",
+      "tag": "0.170.2",
+      "commit": "86ea601667aad411a5a55214bcd709d0b93fa099"
+    },
+    "folders": [
+      "fastapi",
+      "docs/en",
+      "docs_src"
+    ],
+    "leave_out": [
+      "docs/en/docs/release-notes.md",
+      "fastapi/.agents/",
+      "_non_an"
+    ],
+    "data_folder": "data",
+    "version": "E8",
+    "versions": {
+      "E0": {
+        "chunker": "naive",
+        "collection": "e0_naive"
+      },
+      "E1": {
+        "chunker": "structure",
+        "collection": "e1_structure",
+        "beat": "E0",
+        "main_score": "coverage@4k"
+      },
+      "E2": {
+        "chunker": "structure",
+        "header": true,
+        "chunk_tokens": 440,
+        "collection": "e2_header",
+        "beat": "E0",
+        "main_score": "coverage@4k"
+      },
+      "E3": {
+        "chunker": "structure",
+        "header": true,
+        "chunk_tokens": 440,
+        "collection": "e3_hybrid",
+        "copy_vectors_from": "e2_header",
+        "search": "hybrid",
+        "words": "code",
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E3_plain": {
+        "collection": "e3_hybrid",
+        "search": "hybrid",
+        "words": "plain",
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E3_bm25": {
+        "collection": "e3_hybrid",
+        "search": "bm25",
+        "words": "code",
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E4": {
+        "collection": "e3_hybrid",
+        "search": "hybrid",
+        "words": "code",
+        "reranker": "BAAI/bge-reranker-base",
+        "rerank_top": 20,
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E4_small": {
+        "collection": "e3_hybrid",
+        "search": "hybrid",
+        "words": "code",
+        "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "rerank_top": 20,
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E11_k2": {
+        "collection": "e3_hybrid",
+        "search": "hybrid",
+        "words": "code",
+        "rrf_k": 2,
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E11_s50": {
+        "collection": "e3_hybrid",
+        "search": "weighted",
+        "words": "code",
+        "meaning_share": 0.5,
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E11_s70": {
+        "collection": "e3_hybrid",
+        "search": "weighted",
+        "words": "code",
+        "meaning_share": 0.7,
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E7": {
+        "collection": "e3_hybrid",
+        "search": "weighted",
+        "words": "code",
+        "meaning_share": 0.7,
+        "expand": true,
+        "beat": "E2",
+        "main_score": "recall@5",
+        "test_on": "vague"
+      },
+      "E8": {
+        "collection": "e3_hybrid",
+        "search": "weighted",
+        "words": "code",
+        "meaning_share": 0.7,
+        "rewrites": 3,
+        "rewrite_llm": "groq_small",
+        "own_share": 0.5,
+        "beat": "E2",
+        "main_score": "recall@5",
+        "test_on": "vague"
+      },
+      "E4_dense": {
+        "collection": "e3_hybrid",
+        "search": "dense",
+        "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "rerank_top": 20,
+        "beat": "E2",
+        "main_score": "recall@5"
+      }
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "chunk_tokens": 510,
+    "qdrant": {
+      "url": "http://127.0.0.1:6333"
+    },
+    "candidates": 50,
+    "rrf_k": 61,
+    "rrf_weights": [
+      1,
+      1
+    ],
+    "top_k": 8,
+    "llm": "groq",
+    "llm_options": {
+      "groq": {
+        "url": "https://api.groq.com/openai/v1",
+        "model": "openai/gpt-oss-120b",
+        "key_name": "GROQ_API_KEY"
+      },
+      "groq_small": {
+        "url": "https://api.groq.com/openai/v1",
+        "model": "openai/gpt-oss-20b",
+        "reasoning_effort": "low",
+        "key_name": "GROQ_API_KEY"
+      },
+      "grok": {
+        "url": "https://api.x.ai/v1",
+        "model": "grok-4.7",
+        "key_name": "XAI_API_KEY"
+      }
+    },
+    "collection": "e3_hybrid",
+    "search": "weighted",
+    "words": "code",
+    "meaning_share": 0.7,
+    "rewrites": 3,
+    "rewrite_llm": "groq_small",
+    "own_share": 0.5,
+    "beat": "E2",
+    "main_score": "recall@5",
+    "test_on": "vague"
+  },
+  "average": {
+    "recall@5": 0.525,
+    "recall@50": 0.8041666666666666,
+    "mrr": 0.3915693020707101,
+    "ndcg@10": 0.42709838988207627,
+    "coverage@4k": 0.6446248196248197
+  },
+  "p50_seconds": 1.2923940500040771,
+  "p95_seconds": 2.0750938300072437,
+  "rows": [
+    {
+      "id": "lookup-001-v",
+      "type": "vague",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.1,
+      "ndcg@10": 0.2890648263178879,
+      "coverage@4k": 1.0,
+      "seconds": 1.377491099992767,
+      "gold_ranks": [
+        10
+      ],
+      "rewrites": [
+        "What response does FastAPI return when a request is made without an Authorization header?",
+        "How does FastAPI handle a request that omits the bearer token in the security scheme?",
+        "What status code does FastAPI send if the required token is missing from the request?"
+      ]
+    },
+    {
+      "id": "lookup-007-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 1.3809693999646697,
+      "gold_ranks": [
+        1
+      ],
+      "rewrites": [
+        "What exception does FastAPI raise when a client sends malformed JSON?",
+        "Which HTTP status code does FastAPI return for a bad JSON payload?",
+        "Does FastAPI raise a RequestValidationError or a JSONDecodeError for invalid JSON?"
+      ]
+    },
+    {
+      "id": "docs-001-v",
+      "type": "vague",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.6093105000036303,
+      "gold_ranks": [
+        null
+      ],
+      "rewrites": [
+        "How can I execute code after a FastAPI response has been sent?",
+        "What is the method to run a task after the response is returned in FastAPI?",
+        "How do I trigger an action once the FastAPI response has been dispatched?"
+      ]
+    },
+    {
+      "id": "docs-002-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 1.4081990999984555,
+      "gold_ranks": [
+        1
+      ],
+      "rewrites": [
+        "Which middleware should be added first in the FastAPI application?",
+        "In what order should I mount middleware components in FastAPI?",
+        "Which middleware should be registered before others in FastAPI?"
+      ]
+    },
+    {
+      "id": "docs-004-v",
+      "type": "vague",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.037037037037037035,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.3196392999961972,
+      "gold_ranks": [
+        27
+      ],
+      "rewrites": [
+        "How do I use dependency overrides to mock services in FastAPI tests?",
+        "What is the recommended way to create fake data for FastAPI test cases?",
+        "How can I replace real database calls with in\u2011memory mocks when testing FastAPI endpoints?"
+      ]
+    },
+    {
+      "id": "docs-006-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "coverage@4k": 1.0,
+      "seconds": 1.7047907999658491,
+      "gold_ranks": [
+        2
+      ],
+      "rewrites": [
+        "How can I disable the automatic docs endpoint in FastAPI?",
+        "What settings hide the OpenAPI schema and Swagger UI in a FastAPI app?",
+        "How do I remove the Redoc and Swagger documentation routes from FastAPI?"
+      ]
+    },
+    {
+      "id": "docs-012-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 1.3231520000263117,
+      "gold_ranks": [
+        1
+      ],
+      "rewrites": [
+        "How do I upload multiple files in FastAPI?",
+        "How can I handle a bulk file upload in FastAPI?",
+        "What is the FastAPI approach for uploading several files at once?"
+      ]
+    },
+    {
+      "id": "docs-013-v",
+      "type": "vague",
+      "recall@5": 0.5,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 0.6131471927654584,
+      "coverage@4k": 1.0,
+      "seconds": 1.3135098000057042,
+      "gold_ranks": [
+        13,
+        1
+      ],
+      "rewrites": [
+        "How can I secure multiple routes in FastAPI using dependencies?",
+        "What is the recommended way to apply authentication to a group of endpoints in FastAPI?",
+        "How do I add a security dependency (e.g., OAuth2PasswordBearer) to several routes in FastAPI?"
+      ]
+    },
+    {
+      "id": "docs-024-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "coverage@4k": 1.0,
+      "seconds": 1.4739001000125427,
+      "gold_ranks": [
+        3
+      ],
+      "rewrites": [
+        "How do I perform a partial update using a PATCH endpoint in FastAPI?",
+        "How can I update only selected fields of a Pydantic model in FastAPI?",
+        "What is the recommended way to implement a partial update (PATCH) in FastAPI?"
+      ]
+    },
+    {
+      "id": "docs-027-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.2,
+      "ndcg@10": 0.38685280723454163,
+      "coverage@4k": 1.0,
+      "seconds": 2.4269953000184614,
+      "gold_ranks": [
+        5
+      ],
+      "rewrites": [
+        "How do I write async tests for FastAPI endpoints?",
+        "How can I test FastAPI routes asynchronously?",
+        "What is the recommended approach for running async unit tests with FastAPI?"
+      ]
+    },
+    {
+      "id": "docs-029-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 1.4123844999994617,
+      "gold_ranks": [
+        1
+      ],
+      "rewrites": [
+        "How can I set a maximum request body size in FastAPI?",
+        "What configuration stops FastAPI from accepting requests larger than a specified limit?",
+        "How do I configure FastAPI to reject requests that exceed a certain size?"
+      ]
+    },
+    {
+      "id": "docs-035-v",
+      "type": "vague",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.16666666666666666,
+      "ndcg@10": 0.3562071871080222,
+      "coverage@4k": 1.0,
+      "seconds": 1.1085243999841623,
+      "gold_ranks": [
+        6
+      ],
+      "rewrites": [
+        "return a response with a template rendered by Jinja2",
+        "serve an HTML file using `FileResponse`",
+        "provide a `HTMLResponse` containing the page content"
+      ]
+    },
+    {
+      "id": "issue-001-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "coverage@4k": 1.0,
+      "seconds": 1.2093642000108957,
+      "gold_ranks": [
+        3
+      ],
+      "rewrites": [
+        "How do I enable CORS for requests that include cookies in FastAPI?",
+        "What settings are required in FastAPI\u2019s CORSMiddleware to allow cookie\u2011based authentication?",
+        "How can I configure FastAPI to send credentials (cookies) across origins without triggering a CORS error?"
+      ]
+    },
+    {
+      "id": "issue-005-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "coverage@4k": 1.0,
+      "seconds": 1.2214439999952447,
+      "gold_ranks": [
+        2
+      ],
+      "rewrites": [
+        "How do I serve static files in FastAPI?",
+        "What is the correct way to mount a StaticFiles directory in FastAPI?",
+        "How can I configure FastAPI to serve static content from a folder?"
+      ]
+    },
+    {
+      "id": "issue-006-v",
+      "type": "vague",
+      "recall@5": 0.5,
+      "recall@50": 0.5,
+      "mrr": 1.0,
+      "ndcg@10": 0.6131471927654584,
+      "coverage@4k": 0.18181818181818182,
+      "seconds": 1.0802251999848522,
+      "gold_ranks": [
+        null,
+        1
+      ],
+      "rewrites": [
+        "How do I return a `None` response from a FastAPI endpoint?",
+        "What is the correct way to return an empty body from a FastAPI route?",
+        "How can I make a FastAPI endpoint respond with no content (HTTP 204)?"
+      ]
+    },
+    {
+      "id": "issue-013-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.25,
+      "ndcg@10": 0.43067655807339306,
+      "coverage@4k": 0.7142857142857143,
+      "seconds": 1.210086399980355,
+      "gold_ranks": [
+        4
+      ],
+      "rewrites": [
+        "How can I debug a FastAPI application using the built-in logging and exception handling?",
+        "What steps should I take to enable detailed traceback and request logging in a FastAPI app?",
+        "How do I configure FastAPI to output debug information for my routes and middleware?"
+      ]
+    },
+    {
+      "id": "issue-017-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "coverage@4k": 1.0,
+      "seconds": 1.3055859000014607,
+      "gold_ranks": [
+        3
+      ],
+      "rewrites": [
+        "Why is the password field included in the response body?",
+        "How can I exclude the password from the response model?",
+        "Is there a way to hide the password in the API response?"
+      ]
+    },
+    {
+      "id": "issue-021-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 0.9197207891481876,
+      "coverage@4k": 1.0,
+      "seconds": 2.0565727000066545,
+      "gold_ranks": [
+        3,
+        1
+      ],
+      "rewrites": [
+        "How do I create a database session that is scoped to each request in FastAPI?",
+        "What is the recommended way to provide a per-request SQLAlchemy session using Depends in FastAPI?",
+        "How can I configure a FastAPI dependency so that a new DB session is created for every request and closed afterward?"
+      ]
+    },
+    {
+      "id": "multi-005-v",
+      "type": "vague",
+      "recall@5": 0.0,
+      "recall@50": 0.6666666666666666,
+      "mrr": 0.05555555555555555,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.3888888888888889,
+      "seconds": 2.8483755000052042,
+      "gold_ranks": [
+        33,
+        null,
+        18
+      ],
+      "rewrites": [
+        "Where does the HTTP 422 status code come from in FastAPI?",
+        "Which part of FastAPI generates the 422 Unprocessable Entity response?",
+        "From which component or validation step does FastAPI return a 422 error?"
+      ]
+    },
+    {
+      "id": "multi-021-v",
+      "type": "vague",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.05555555555555555,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.5,
+      "seconds": 0.9812001000100281,
+      "gold_ranks": [
+        18,
+        33
+      ],
+      "rewrites": [
+        "Why does the documentation page disappear when I disable OpenAPI?",
+        "What happens to the docs endpoint after setting `openapi_url=None`?",
+        "How can I access the Swagger UI if I turn off the OpenAPI schema?"
+      ]
+    },
+    {
+      "id": "lookup-002-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.060984300012933,
+      "gold_ranks": [
+        null
+      ],
+      "rewrites": [
+        "Which HTTP status codes should return an empty body in FastAPI?",
+        "What responses in FastAPI are expected to have no content (e.g., 204 No Content)?",
+        "Which FastAPI endpoints should send a response with an empty payload?"
+      ]
+    },
+    {
+      "id": "lookup-004-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.16666666666666666,
+      "ndcg@10": 0.3562071871080222,
+      "coverage@4k": 1.0,
+      "seconds": 1.4806631000246853,
+      "gold_ranks": [
+        6
+      ],
+      "rewrites": [
+        "How does FastAPI assign an operationId to each route in the OpenAPI schema?",
+        "What determines the unique name of each endpoint in the generated OpenAPI documentation?",
+        "How are operation IDs generated for every route in FastAPI\u2019s OpenAPI output?"
+      ]
+    },
+    {
+      "id": "lookup-005-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 1.899859800003469,
+      "gold_ranks": [
+        1
+      ],
+      "rewrites": [
+        "What response does FastAPI return when the username and password fields contain garbled data that cannot be decoded?",
+        "How does FastAPI handle a request where the username and password strings are corrupted and fail to decode?",
+        "What error is raised by FastAPI if the supplied username and password cannot be decoded due to garbled input?"
+      ]
+    },
+    {
+      "id": "lookup-015-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "coverage@4k": 1.0,
+      "seconds": 1.2519886000081897,
+      "gold_ranks": [
+        2
+      ],
+      "rewrites": [
+        "Can a single event model include both a standard field and a preformatted text field?",
+        "Is it possible for one event payload to contain both a normal value and a ready\u2011made string?",
+        "Can an event schema hold both a regular attribute and a pre\u2011rendered text attribute?"
+      ]
+    },
+    {
+      "id": "lookup-017-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "coverage@4k": 1.0,
+      "seconds": 1.051916299998993,
+      "gold_ranks": [
+        2
+      ],
+      "rewrites": [
+        "How does FastAPI maintain a persistent WebSocket connection without it timing out?",
+        "What mechanism does FastAPI use to keep a long\u2011lived HTTP keep\u2011alive connection open?",
+        "How can I prevent FastAPI from closing a background task or lifespan event prematurely?"
+      ]
+    },
+    {
+      "id": "lookup-024-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.03333333333333333,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.1569921000045724,
+      "gold_ranks": [
+        30
+      ],
+      "rewrites": [
+        "Where is the API key passed as a query parameter in the request URL?",
+        "Which part of the URL contains the secret token for authentication?",
+        "How is the secret access code included in the link when using FastAPI?"
+      ]
+    },
+    {
+      "id": "lookup-034-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "coverage@4k": 1.0,
+      "seconds": 1.5775877000123728,
+      "gold_ranks": [
+        2
+      ],
+      "rewrites": [
+        "How does FastAPI detect that a form field of type UploadFile was submitted without a file?",
+        "What validation does FastAPI perform when an empty file is posted to an UploadFile parameter?",
+        "How can I check in FastAPI if a multipart/form-data upload field was left empty by the client?"
+      ]
+    },
+    {
+      "id": "lookup-037-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "coverage@4k": 1.0,
+      "seconds": 1.4350537999998778,
+      "gold_ranks": [
+        2
+      ],
+      "rewrites": [
+        "What validation error does FastAPI raise when a non\u2011numeric value is sent in a request body field typed as `float`?",
+        "How does FastAPI handle a request containing a string or other non\u2011real value for a field declared as `float` in a Pydantic model?",
+        "When live data includes a non\u2011real number for a `float` field, what response does FastAPI return?"
+      ]
+    },
+    {
+      "id": "docs-003-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.0723357000097167,
+      "gold_ranks": [
+        null
+      ],
+      "rewrites": [
+        "How can a path parameter capture an entire folder path in a FastAPI route?",
+        "How to define a FastAPI path operation that accepts a nested directory as a single path parameter?",
+        "How can I use a path parameter to include a whole folder location in a FastAPI endpoint?"
+      ]
+    },
+    {
+      "id": "docs-005-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.550067600008333,
+      "gold_ranks": [
+        null
+      ],
+      "rewrites": [
+        "How can I write a route that uses an async database driver that blocks the event loop?",
+        "What is the recommended way to define a route when the database driver is synchronous and may block?",
+        "How should I structure a FastAPI endpoint if my database client is legacy and performs blocking I/O?"
+      ]
+    },
+    {
+      "id": "docs-018-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.058823529411764705,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.5420760000124574,
+      "gold_ranks": [
+        17
+      ],
+      "rewrites": [
+        "How can I keep the original header names in the request metadata without FastAPI converting them to lowercase with dashes?",
+        "How do I stop FastAPI from normalizing request header names to lowercase and replacing underscores with dashes?",
+        "What setting prevents FastAPI from altering the case and dash formatting of request header keys?"
+      ]
+    },
+    {
+      "id": "docs-020-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "coverage@4k": 1.0,
+      "seconds": 1.1312653000059072,
+      "gold_ranks": [
+        3
+      ],
+      "rewrites": [
+        "What values can be passed in the URL for the `yes` or `no` query parameter?",
+        "Which strings are accepted for the `yes` or `no` path parameter?",
+        "What options are available for the `yes` or `no` request parameter?"
+      ]
+    },
+    {
+      "id": "docs-022-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.14285714285714285,
+      "ndcg@10": 0.3333333333333333,
+      "coverage@4k": 1.0,
+      "seconds": 1.0730870999977924,
+      "gold_ranks": [
+        7
+      ],
+      "rewrites": [
+        "How do I send a plain value in the request body of a POST request instead of as a query parameter?",
+        "How can I include a simple value in the form data of a POST request rather than in the URL?",
+        "What is the correct way to pass a single plain value in the body of a POST request in FastAPI?"
+      ]
+    },
+    {
+      "id": "docs-026-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 1.2792022000066936,
+      "gold_ranks": [
+        1
+      ],
+      "rewrites": [
+        "How can I detect a WebSocket client disconnect in FastAPI?",
+        "What event is triggered when a client closes a browser tab in a FastAPI WebSocket route?",
+        "How do I handle the `on_disconnect` callback for a FastAPI WebSocket connection?"
+      ]
+    },
+    {
+      "id": "issue-002-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.02127659574468085,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.085927400010405,
+      "gold_ranks": [
+        47
+      ],
+      "rewrites": [
+        "How can I disambiguate two overlapping path operations that look similar?",
+        "What steps should I take to prevent FastAPI from matching the wrong endpoint when two routes have similar patterns?",
+        "How do I configure route precedence or use path parameter constraints to avoid FastAPI selecting the wrong function for similar URLs?"
+      ]
+    },
+    {
+      "id": "issue-003-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 0.9689438999921549,
+      "gold_ranks": [
+        null
+      ],
+      "rewrites": [
+        "How can I open a shared database connection during the FastAPI startup event and close it during the shutdown event?",
+        "What is the correct way to establish a shared connection in FastAPI's startup handler and terminate it in the shutdown handler?",
+        "How do I create a single shared connection in FastAPI at app startup and ensure it is closed when the application shuts down?"
+      ]
+    },
+    {
+      "id": "issue-008-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 1.1958835999830626,
+      "gold_ranks": [
+        1
+      ],
+      "rewrites": [
+        "How do I send an image file and JSON body together in a FastAPI request?",
+        "Can I combine an UploadFile with structured form data in a FastAPI endpoint?",
+        "What is the correct way to upload a picture and additional fields using FastAPI\u2019s multipart/form-data?"
+      ]
+    },
+    {
+      "id": "issue-011-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.2546994999866001,
+      "gold_ranks": [
+        null,
+        null
+      ],
+      "rewrites": [
+        "How can I create a reusable dependency that accepts different parameters?",
+        "How do I define a reusable dependency with variable arguments?",
+        "How can I set up a reusable dependency that can be configured with different values?"
+      ]
+    },
+    {
+      "id": "issue-018-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 0.9651362999866251,
+      "gold_ranks": [
+        null
+      ],
+      "rewrites": [
+        "How can I restrict a query parameter to a predefined set of values in FastAPI?",
+        "How do I enforce that a request body field accepts only values from a fixed list using Pydantic in FastAPI?",
+        "What is the FastAPI way to limit a form field to a specific set of choices?"
+      ]
+    },
+    {
+      "id": "multi-013-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.041666666666666664,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.0201270999968983,
+      "gold_ranks": [
+        24,
+        36
+      ],
+      "rewrites": [
+        "How does FastAPI prevent long\u2011running startup or shutdown handlers from blocking the event loop?",
+        "What mechanisms does FastAPI provide to avoid blocking the server during slow setup or cleanup code?",
+        "How does FastAPI\u2019s lifespan event handling ensure that slow initialization or teardown does not freeze the application?"
+      ]
+    }
+  ]
+}

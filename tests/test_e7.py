@@ -27,7 +27,7 @@ def test_own_words_keep_their_full_weight():
 def test_llm_is_asked_only_once(tmp_path, monkeypatch):
     asked = []
 
-    def fake_llm(messages, max_retries):
+    def fake_llm(messages, max_retries, llm=None):
         asked.append(messages)
         return "reply"
 
@@ -53,7 +53,7 @@ def test_vague_questions():
 def test_dropped_connection_is_tried_again(monkeypatch):
     tries = []
 
-    def fake_llm(messages, max_retries):
+    def fake_llm(messages, max_retries, llm=None):
         tries.append(1)
         if len(tries) == 1:
             raise APIConnectionError(request=httpx.Request("POST", "http://test"))

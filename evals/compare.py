@@ -101,7 +101,10 @@ def main():
     print(f"\nOn the main score: {better} questions better, {worse} worse.")
 
     problems = find_problems(old, new)
-    if test != "dev":
+    gate_result = verdict(before, after)
+    if test != "dev" and (gate_result != "PASS" or problems):
+        print("It did not pass here, so the normal questions are not needed.")
+    elif test != "dev":
         # It must not get worse on the normal questions either.
         normal_old, normal_new = find_pair(config, "dev")
         change = normal_new["average"]["recall@5"] - normal_old["average"]["recall@5"]
@@ -111,7 +114,6 @@ def main():
     for problem in problems:
         print(f"Problem: {problem}")
 
-    gate_result = verdict(before, after)
     print(f"Gate: {gate_result}")
     print(f"VERDICT: {decide(gate_result, problems)}")
 

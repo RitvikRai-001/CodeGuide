@@ -9,7 +9,7 @@ Normally it uses only the dev questions. The test questions stay hidden until
 the end, so that we cannot tune our search to fit them.
 
 It tests search only. Most versions use no LLM, so they are free and need no API
-key. Versions with "expand" use the LLM to add words to the question.
+key. Versions with "expand" or "rewrites" use the LLM to change the question.
 """
 
 import hashlib
@@ -23,6 +23,7 @@ from codeguide import llm_cache
 from codeguide.config import PROJECT_FOLDER, load_config, snapshot_folder, use_version
 from codeguide.index.embed import count_tokens
 from codeguide.retrieve.expand import get_extra_terms
+from codeguide.retrieve.rewrite import get_rewrites
 from codeguide.retrieve.search import search
 from evals import metrics
 from evals.check_golden import (
@@ -74,8 +75,12 @@ def score_question(question):
         "seconds": seconds,
         "gold_ranks": [metrics.first_hit_rank(chunks, span) for span in spans],
     }
-    if load_config().get("expand"):
+    # Save what the LLM wrote. The reply is already saved, so this is instant.
+    config = load_config()
+    if "expand" in config:
         row["extra_terms"] = get_extra_terms(question["question"])
+    elif "rewrites" in config:
+        row["rewrites"] = get_rewrites(question["question"])
     return row
 
 

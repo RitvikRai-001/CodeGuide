@@ -39,6 +39,9 @@ version: E2
 #   rerank_top: how many chunks it reorders. More is better but slower
 #   words:      how BM25 cuts text into words. plain, or code (splits names)
 #   expand:     true = an LLM adds related words, only for BM25
+#   rewrites:   how many times an LLM writes the question again (multi-query)
+#   rewrite_llm: which LLM does that, from llm_options below
+#   own_share:  how much the user's own question counts. The rewrites share the rest
 #   beat:       the version it must beat
 #   main_score: the score that decides. We choose it BEFORE seeing the results.
 #   test_on:    which questions decide. Normally dev. vague = badly worded ones
@@ -127,6 +130,17 @@ versions:
     beat: E2
     main_score: recall@5
     test_on: vague
+  E8:                      # multi-query, on top of the 70/30 join
+    collection: e3_hybrid
+    search: weighted
+    words: code
+    meaning_share: 0.7
+    rewrites: 3
+    rewrite_llm: groq_small
+    own_share: 0.5
+    beat: E2
+    main_score: recall@5
+    test_on: vague
   E4_dense:                # only to see if hybrid helps the reranker
     collection: e3_hybrid
     search: dense
@@ -160,6 +174,11 @@ llm_options:
   groq:
     url: https://api.groq.com/openai/v1
     model: openai/gpt-oss-120b
+    key_name: GROQ_API_KEY
+  groq_small:              # smaller and faster, for rewriting questions
+    url: https://api.groq.com/openai/v1
+    model: openai/gpt-oss-20b
+    reasoning_effort: low  # think less, so the reply comes sooner
     key_name: GROQ_API_KEY
   grok:
     url: https://api.x.ai/v1

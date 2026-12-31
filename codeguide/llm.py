@@ -16,9 +16,10 @@ def get_api_key(key_name):
     return key
 
 
-def ask_llm(messages, max_retries=2):
+def ask_llm(messages, max_retries=2, llm=None):
+    """llm is a name from llm_options in config.yaml. None means the normal one."""
     config = load_config()
-    options = config["llm_options"][config["llm"]]
+    options = config["llm_options"][llm or config["llm"]]
 
     # Groq and Grok both work with the OpenAI library. Only the address changes.
     client = OpenAI(
@@ -27,7 +28,9 @@ def ask_llm(messages, max_retries=2):
         timeout=60,
         max_retries=max_retries,
     )
-    response = client.chat.completions.create(
-        model=options["model"], messages=messages, temperature=0
-    )
+    settings = {"model": options["model"], "temperature": 0}
+    if "reasoning_effort" in options:
+        settings["reasoning_effort"] = options["reasoning_effort"]
+
+    response = client.chat.completions.create(messages=messages, **settings)
     return response.choices[0].message.content or ""
