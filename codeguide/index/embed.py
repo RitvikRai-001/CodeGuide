@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 
-from codeguide.config import load_config
+from codeguide.config import PROJECT_FOLDER, load_config
 
 
 @lru_cache  # load the model once, then reuse it
@@ -10,7 +10,13 @@ def get_model():
     # Imported here because it is slow, and the tests do not need it.
     from sentence_transformers import SentenceTransformer
 
-    return SentenceTransformer(load_config()["embedding_model"])
+    name = load_config()["embedding_model"]
+    if name.startswith("models/"):  # a model that we trained ourselves
+        folder = PROJECT_FOLDER / name
+        if not folder.exists():
+            raise FileNotFoundError(f"No model in {folder}. Train it first.")
+        name = str(folder)
+    return SentenceTransformer(name)
 
 
 def count_tokens(text):

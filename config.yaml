@@ -42,6 +42,7 @@ version: E2
 #   rewrites:   how many times an LLM writes the question again (multi-query)
 #   rewrite_llm: which LLM does that, from llm_options below
 #   own_share:  how much the user's own question counts. The rewrites share the rest
+#   embedding_model: only if it is not the normal one below
 #   beat:       the version it must beat
 #   main_score: the score that decides. We choose it BEFORE seeing the results.
 #   test_on:    which questions decide. Normally dev. vague = badly worded ones,
@@ -142,6 +143,14 @@ versions:
     beat: E2
     main_score: recall@5
     test_on: vague2        # 47 new questions. On the first 40 it was too close
+  E13:                     # E2 with our own fine-tuned embedding model
+    chunker: structure
+    header: true
+    chunk_tokens: 440
+    collection: e13_finetuned
+    embedding_model: models/bge-small-fastapi
+    beat: E2
+    main_score: recall@5
   E4_dense:                # only to see if hybrid helps the reranker
     collection: e3_hybrid
     search: dense

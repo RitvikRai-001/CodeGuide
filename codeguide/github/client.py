@@ -31,7 +31,8 @@ def download_repository_snapshot(owner, repo, commit, folders, save_to):
 
     Returns how many files were saved.
     """
-    url = f"{API}/repos/{owner}/{repo}/zipball/{commit}"
+    # The normal download page. Unlike the API, it has no low hourly limit.
+    url = f"https://github.com/{owner}/{repo}/archive/{commit}.zip"
     response = requests.get(url, headers=make_headers(), timeout=300)
     response.raise_for_status()
 
