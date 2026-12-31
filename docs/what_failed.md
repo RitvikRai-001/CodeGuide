@@ -66,3 +66,24 @@ not as an equal one. How the lists are joined matters a lot.
 
 **Decision:** recall@5 was the score we chose, so E2 stays the best version.
 70/30 is the join we use in later tests that need BM25.
+
+## E7: query expansion (inconclusive, not adopted)
+
+**What we tried:** an LLM adds up to 6 related words, only for BM25.
+
+**Result on the 40 badly worded questions:** recall@5 rose from 0.425 to 0.450.
+2 questions got better and 1 got worse. We needed +0.03 and 5 more wins than losses.
+
+**What got better:** it finds much more, but too low in the list. Recall in the
+top 50 rose from 0.600 to 0.733 (8 questions better, 1 worse).
+
+**Too slow at times:** the LLM alone usually took 1.2s, but the slow replies took
+about 6s. Our limit for a search is 3s. The 23s in the result file also counts
+waiting for the LLM limit, so ignore it.
+
+**Likely reason:** our prompt said "a Python web framework" and never named
+FastAPI. The LLM gave general words, and some from Django ("request.FILES",
+"view function"). "middleware" came up again and again.
+
+**Next:** give the LLM the name FastAPI, and let the meaning search use the new
+wording too. That is E8, multi-query.

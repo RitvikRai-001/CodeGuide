@@ -1,0 +1,1025 @@
+{
+  "name": "E7",
+  "split": "vague",
+  "commit": "86ea601667aad411a5a55214bcd709d0b93fa099",
+  "golden_file": "e89fa5f2daf7",
+  "questions": 40,
+  "verified_questions": 16,
+  "config": {
+    "repo": {
+      "owner": "fastapi",
+      "name": "fastapi",
+      "tag": "0.170.2",
+      "commit": "86ea601667aad411a5a55214bcd709d0b93fa099"
+    },
+    "folders": [
+      "fastapi",
+      "docs/en",
+      "docs_src"
+    ],
+    "leave_out": [
+      "docs/en/docs/release-notes.md",
+      "fastapi/.agents/",
+      "_non_an"
+    ],
+    "data_folder": "data",
+    "version": "E7",
+    "versions": {
+      "E0": {
+        "chunker": "naive",
+        "collection": "e0_naive"
+      },
+      "E1": {
+        "chunker": "structure",
+        "collection": "e1_structure",
+        "beat": "E0",
+        "main_score": "coverage@4k"
+      },
+      "E2": {
+        "chunker": "structure",
+        "header": true,
+        "chunk_tokens": 440,
+        "collection": "e2_header",
+        "beat": "E0",
+        "main_score": "coverage@4k"
+      },
+      "E3": {
+        "chunker": "structure",
+        "header": true,
+        "chunk_tokens": 440,
+        "collection": "e3_hybrid",
+        "copy_vectors_from": "e2_header",
+        "search": "hybrid",
+        "words": "code",
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E3_plain": {
+        "collection": "e3_hybrid",
+        "search": "hybrid",
+        "words": "plain",
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E3_bm25": {
+        "collection": "e3_hybrid",
+        "search": "bm25",
+        "words": "code",
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E4": {
+        "collection": "e3_hybrid",
+        "search": "hybrid",
+        "words": "code",
+        "reranker": "BAAI/bge-reranker-base",
+        "rerank_top": 20,
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E4_small": {
+        "collection": "e3_hybrid",
+        "search": "hybrid",
+        "words": "code",
+        "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "rerank_top": 20,
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E11_k2": {
+        "collection": "e3_hybrid",
+        "search": "hybrid",
+        "words": "code",
+        "rrf_k": 2,
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E11_s50": {
+        "collection": "e3_hybrid",
+        "search": "weighted",
+        "words": "code",
+        "meaning_share": 0.5,
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E11_s70": {
+        "collection": "e3_hybrid",
+        "search": "weighted",
+        "words": "code",
+        "meaning_share": 0.7,
+        "beat": "E2",
+        "main_score": "recall@5"
+      },
+      "E7": {
+        "collection": "e3_hybrid",
+        "search": "weighted",
+        "words": "code",
+        "meaning_share": 0.7,
+        "expand": true,
+        "beat": "E2",
+        "main_score": "recall@5",
+        "test_on": "vague"
+      },
+      "E4_dense": {
+        "collection": "e3_hybrid",
+        "search": "dense",
+        "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "rerank_top": 20,
+        "beat": "E2",
+        "main_score": "recall@5"
+      }
+    },
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "chunk_tokens": 510,
+    "qdrant": {
+      "url": "http://127.0.0.1:6333"
+    },
+    "candidates": 50,
+    "rrf_k": 61,
+    "rrf_weights": [
+      1,
+      1
+    ],
+    "top_k": 8,
+    "llm": "groq",
+    "llm_options": {
+      "groq": {
+        "url": "https://api.groq.com/openai/v1",
+        "model": "openai/gpt-oss-120b",
+        "key_name": "GROQ_API_KEY"
+      },
+      "grok": {
+        "url": "https://api.x.ai/v1",
+        "model": "grok-4.7",
+        "key_name": "XAI_API_KEY"
+      }
+    },
+    "collection": "e3_hybrid",
+    "search": "weighted",
+    "words": "code",
+    "meaning_share": 0.7,
+    "expand": true,
+    "beat": "E2",
+    "main_score": "recall@5",
+    "test_on": "vague"
+  },
+  "average": {
+    "recall@5": 0.45,
+    "recall@50": 0.7333333333333333,
+    "mrr": 0.3488367733457019,
+    "ndcg@10": 0.3779392302152765,
+    "coverage@4k": 0.5959406090985039
+  },
+  "p50_seconds": 1.5069189999921946,
+  "p95_seconds": 23.240986749999863,
+  "rows": [
+    {
+      "id": "lookup-001-v",
+      "type": "vague",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.844682399998419,
+      "gold_ranks": [
+        null
+      ],
+      "extra_terms": [
+        "authentication",
+        "authorization",
+        "header",
+        "error",
+        "status code",
+        "middleware"
+      ]
+    },
+    {
+      "id": "lookup-007-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.25,
+      "ndcg@10": 0.43067655807339306,
+      "coverage@4k": 1.0,
+      "seconds": 3.2062790999771096,
+      "gold_ranks": [
+        4
+      ],
+      "extra_terms": [
+        "parsing failure",
+        "syntax error",
+        "invalid payload",
+        "HTTP 400",
+        "request validation",
+        "malformed data"
+      ]
+    },
+    {
+      "id": "docs-001-v",
+      "type": "vague",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 16.459635600011097,
+      "gold_ranks": [
+        null
+      ],
+      "extra_terms": [
+        "post-response hook",
+        "middleware",
+        "after request",
+        "callback",
+        "signal",
+        "asynchronous task"
+      ]
+    },
+    {
+      "id": "docs-002-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 0.8677756999968551,
+      "gold_ranks": [
+        1
+      ],
+      "extra_terms": [
+        "execution order",
+        "request pipeline",
+        "stack",
+        "handler sequence",
+        "processing chain",
+        "priority"
+      ]
+    },
+    {
+      "id": "docs-004-v",
+      "type": "vague",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.1868784000107553,
+      "gold_ranks": [
+        null
+      ],
+      "extra_terms": [
+        "mocking",
+        "stubbing",
+        "fixtures",
+        "test doubles",
+        "dummy data",
+        "patching"
+      ]
+    },
+    {
+      "id": "docs-006-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "coverage@4k": 1.0,
+      "seconds": 1.0172187999996822,
+      "gold_ranks": [
+        2
+      ],
+      "extra_terms": [
+        "authentication",
+        "authorization",
+        "access control",
+        "visibility",
+        "middleware",
+        "security"
+      ]
+    },
+    {
+      "id": "docs-012-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "coverage@4k": 1.0,
+      "seconds": 0.737668699992355,
+      "gold_ranks": [
+        2
+      ],
+      "extra_terms": [
+        "multipart",
+        "streaming",
+        "chunked",
+        "validation",
+        "storage",
+        "asynchronous"
+      ]
+    },
+    {
+      "id": "docs-013-v",
+      "type": "vague",
+      "recall@5": 0.5,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 0.6131471927654584,
+      "coverage@4k": 1.0,
+      "seconds": 0.6570667999912985,
+      "gold_ranks": [
+        11,
+        1
+      ],
+      "extra_terms": [
+        "authentication",
+        "authorization",
+        "middleware",
+        "access control",
+        "decorator",
+        "permission"
+      ]
+    },
+    {
+      "id": "docs-024-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "coverage@4k": 1.0,
+      "seconds": 0.8218967999855522,
+      "gold_ranks": [
+        3
+      ],
+      "extra_terms": [
+        "PATCH method",
+        "request payload",
+        "field merging",
+        "validation",
+        "response status",
+        "endpoint"
+      ]
+    },
+    {
+      "id": "docs-027-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "coverage@4k": 1.0,
+      "seconds": 0.8969490999879781,
+      "gold_ranks": [
+        3
+      ],
+      "extra_terms": [
+        "event loop",
+        "coroutine",
+        "fixture",
+        "concurrency",
+        "mocking",
+        "timeout"
+      ]
+    },
+    {
+      "id": "docs-029-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 1.0518450000090525,
+      "gold_ranks": [
+        1
+      ],
+      "extra_terms": [
+        "payload size limit",
+        "max content length",
+        "upload size",
+        "middleware",
+        "error handling",
+        "HTTP 413"
+      ]
+    },
+    {
+      "id": "docs-035-v",
+      "type": "vague",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 0.848914700007299,
+      "gold_ranks": [
+        null
+      ],
+      "extra_terms": [
+        "response",
+        "template rendering",
+        "HTTP status",
+        "content-type",
+        "routing",
+        "view function"
+      ]
+    },
+    {
+      "id": "issue-001-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 26.423808399995323,
+      "gold_ranks": [
+        1
+      ],
+      "extra_terms": [
+        "credentials",
+        "headers",
+        "origin",
+        "preflight",
+        "same-site",
+        "middleware"
+      ]
+    },
+    {
+      "id": "issue-005-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 3.5710513000085484,
+      "gold_ranks": [
+        1
+      ],
+      "extra_terms": [
+        "middleware",
+        "routing",
+        "cache",
+        "file handling",
+        "content delivery",
+        "asset management"
+      ]
+    },
+    {
+      "id": "issue-006-v",
+      "type": "vague",
+      "recall@5": 0.5,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 0.6131471927654584,
+      "coverage@4k": 0.18181818181818182,
+      "seconds": 3.85282310002367,
+      "gold_ranks": [
+        41,
+        1
+      ],
+      "extra_terms": [
+        "HTTP status",
+        "empty response",
+        "204 No Content",
+        "null payload",
+        "response body",
+        "status code"
+      ]
+    },
+    {
+      "id": "issue-013-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "coverage@4k": 0.7142857142857143,
+      "seconds": 3.766996599995764,
+      "gold_ranks": [
+        2
+      ],
+      "extra_terms": [
+        "logging",
+        "traceback",
+        "exception handling",
+        "middleware",
+        "stack trace",
+        "development server"
+      ]
+    },
+    {
+      "id": "issue-017-v",
+      "type": "vague",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.125,
+      "ndcg@10": 0.31546487678572877,
+      "coverage@4k": 1.0,
+      "seconds": 23.17870910000056,
+      "gold_ranks": [
+        8
+      ],
+      "extra_terms": [
+        "authentication",
+        "serialization",
+        "redaction",
+        "logging",
+        "middleware",
+        "exposure"
+      ]
+    },
+    {
+      "id": "issue-021-v",
+      "type": "vague",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 1.1251293999957852,
+      "gold_ranks": [
+        1,
+        2
+      ],
+      "extra_terms": [
+        "transaction",
+        "middleware",
+        "connection pooling",
+        "lifecycle",
+        "dependency injection",
+        "scoping"
+      ]
+    },
+    {
+      "id": "multi-005-v",
+      "type": "vague",
+      "recall@5": 0.0,
+      "recall@50": 0.3333333333333333,
+      "mrr": 0.045454545454545456,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.3888888888888889,
+      "seconds": 1.1600915000017267,
+      "gold_ranks": [
+        null,
+        null,
+        22
+      ],
+      "extra_terms": [
+        "HTTP status",
+        "validation error",
+        "response code",
+        "client error",
+        "REST API",
+        "error handling"
+      ]
+    },
+    {
+      "id": "multi-021-v",
+      "type": "vague",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.03571428571428571,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 24.424262099986663,
+      "gold_ranks": [
+        33,
+        28
+      ],
+      "extra_terms": [
+        "swagger",
+        "schema",
+        "endpoint",
+        "configuration",
+        "routing",
+        "UI"
+      ]
+    },
+    {
+      "id": "lookup-002-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 5.37671829998726,
+      "gold_ranks": [
+        null
+      ],
+      "extra_terms": [
+        "status code",
+        "header",
+        "body",
+        "protocol",
+        "response",
+        "payload"
+      ]
+    },
+    {
+      "id": "lookup-004-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.1111111111111111,
+      "ndcg@10": 0.3010299956639812,
+      "coverage@4k": 1.0,
+      "seconds": 2.1990026000130456,
+      "gold_ranks": [
+        9
+      ],
+      "extra_terms": [
+        "routing",
+        "metadata",
+        "operationId",
+        "schema",
+        "annotation",
+        "decorator"
+      ]
+    },
+    {
+      "id": "lookup-005-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.2,
+      "ndcg@10": 0.38685280723454163,
+      "coverage@4k": 1.0,
+      "seconds": 1.759554800024489,
+      "gold_ranks": [
+        5
+      ],
+      "extra_terms": [
+        "authentication",
+        "encoding",
+        "UnicodeError",
+        "exception handling",
+        "input validation",
+        "charset mismatch"
+      ]
+    },
+    {
+      "id": "lookup-015-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 22.84611969999969,
+      "gold_ranks": [
+        1
+      ],
+      "extra_terms": [
+        "payload",
+        "metadata",
+        "serialization",
+        "callback",
+        "handler",
+        "message"
+      ]
+    },
+    {
+      "id": "lookup-017-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "coverage@4k": 1.0,
+      "seconds": 1.303887299989583,
+      "gold_ranks": [
+        2
+      ],
+      "extra_terms": [
+        "heartbeat",
+        "timeout",
+        "ping",
+        "idle",
+        "reconnect",
+        "session"
+      ]
+    },
+    {
+      "id": "lookup-024-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.3152164000202902,
+      "gold_ranks": [
+        null
+      ],
+      "extra_terms": [
+        "query parameter",
+        "URL fragment",
+        "hash",
+        "token",
+        "authentication",
+        "callback"
+      ]
+    },
+    {
+      "id": "lookup-034-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "coverage@4k": 1.0,
+      "seconds": 22.616815500019584,
+      "gold_ranks": [
+        2
+      ],
+      "extra_terms": [
+        "file input",
+        "multipart request",
+        "validation",
+        "empty field",
+        "request.FILES",
+        "required attribute"
+      ]
+    },
+    {
+      "id": "lookup-037-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.16666666666666666,
+      "ndcg@10": 0.3562071871080222,
+      "coverage@4k": 1.0,
+      "seconds": 1.5570535000006203,
+      "gold_ranks": [
+        6
+      ],
+      "extra_terms": [
+        "serialization",
+        "type conversion",
+        "validation",
+        "error handling",
+        "NaN",
+        "complex"
+      ]
+    },
+    {
+      "id": "docs-003-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.02040816326530612,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.7361827999993693,
+      "gold_ranks": [
+        49
+      ],
+      "extra_terms": [
+        "URL routing",
+        "path parameter",
+        "static directory",
+        "base URL",
+        "relative path",
+        "directory traversal"
+      ]
+    },
+    {
+      "id": "docs-005-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 21.9905389000196,
+      "gold_ranks": [
+        null
+      ],
+      "extra_terms": [
+        "asynchronous",
+        "non-blocking",
+        "event loop",
+        "coroutine",
+        "thread pool",
+        "middleware"
+      ]
+    },
+    {
+      "id": "docs-018-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.05555555555555555,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.2043736999912653,
+      "gold_ranks": [
+        18
+      ],
+      "extra_terms": [
+        "header normalization",
+        "underscore conversion",
+        "WSGI environ",
+        "case-insensitive",
+        "middleware",
+        "configuration"
+      ]
+    },
+    {
+      "id": "docs-020-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.125,
+      "ndcg@10": 0.31546487678572877,
+      "coverage@4k": 1.0,
+      "seconds": 1.4274520000035409,
+      "gold_ranks": [
+        8
+      ],
+      "extra_terms": [
+        "query string",
+        "boolean",
+        "parameter",
+        "endpoint",
+        "routing",
+        "HTTP GET"
+      ]
+    },
+    {
+      "id": "docs-022-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.06666666666666667,
+      "ndcg@10": 0.0,
+      "coverage@4k": 1.0,
+      "seconds": 22.020973599981517,
+      "gold_ranks": [
+        15
+      ],
+      "extra_terms": [
+        "request body",
+        "form field",
+        "hidden input",
+        "payload",
+        "query string",
+        "URL parameters"
+      ]
+    },
+    {
+      "id": "docs-026-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "coverage@4k": 1.0,
+      "seconds": 1.363161500019487,
+      "gold_ranks": [
+        1
+      ],
+      "extra_terms": [
+        "unload event",
+        "beforeunload",
+        "websocket disconnect",
+        "session timeout",
+        "heartbeat ping",
+        "client-side script"
+      ]
+    },
+    {
+      "id": "issue-002-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.3445455999753904,
+      "gold_ranks": [
+        null
+      ],
+      "extra_terms": [
+        "routing",
+        "URL pattern",
+        "namespace",
+        "conflict resolution",
+        "view mapping",
+        "path parameters"
+      ]
+    },
+    {
+      "id": "issue-003-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.022727272727272728,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 21.78156870001112,
+      "gold_ranks": [
+        44
+      ],
+      "extra_terms": [
+        "startup",
+        "shutdown",
+        "lifecycle",
+        "connection pool",
+        "singleton",
+        "middleware"
+      ]
+    },
+    {
+      "id": "issue-008-w",
+      "type": "other_words",
+      "recall@5": 1.0,
+      "recall@50": 1.0,
+      "mrr": 0.5,
+      "ndcg@10": 0.6309297535714575,
+      "coverage@4k": 1.0,
+      "seconds": 1.3511376999958884,
+      "gold_ranks": [
+        2
+      ],
+      "extra_terms": [
+        "multipart",
+        "request",
+        "serialization",
+        "validation",
+        "endpoint",
+        "content-type"
+      ]
+    },
+    {
+      "id": "issue-011-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 1.365763000008883,
+      "gold_ranks": [
+        null,
+        null
+      ],
+      "extra_terms": [
+        "validation",
+        "parameterization",
+        "factory",
+        "callback",
+        "configuration",
+        "generic"
+      ]
+    },
+    {
+      "id": "issue-018-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 0.0,
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.0,
+      "seconds": 22.139486200001556,
+      "gold_ranks": [
+        null
+      ],
+      "extra_terms": [
+        "choices",
+        "validation",
+        "enumeration",
+        "dropdown",
+        "select widget",
+        "whitelist"
+      ]
+    },
+    {
+      "id": "multi-013-w",
+      "type": "other_words",
+      "recall@5": 0.0,
+      "recall@50": 1.0,
+      "mrr": 0.0625,
+      "ndcg@10": 0.0,
+      "coverage@4k": 0.5526315789473685,
+      "seconds": 1.456784499983769,
+      "gold_ranks": [
+        16,
+        39
+      ],
+      "extra_terms": [
+        "asynchronous",
+        "event loop",
+        "non-blocking",
+        "thread pool",
+        "coroutine",
+        "task scheduling"
+      ]
+    }
+  ]
+}

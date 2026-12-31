@@ -13,7 +13,7 @@ import hashlib
 import json
 import time
 
-from openai import RateLimitError
+from openai import APIConnectionError, RateLimitError
 
 from codeguide.config import PROJECT_FOLDER, load_config
 from codeguide.llm import ask_llm
@@ -22,12 +22,13 @@ CACHE_FOLDER = PROJECT_FOLDER / "data" / "llm_cache"
 WAIT_SECONDS = 20
 MAX_TRIES = 15
 
-# Seconds we saved by not asking the LLM again. evals/run.py adds them back.
-time_saved = 0.0
+# evals/run.py adds this to the time it measured, to get the real search time.
+# It is above 0 when we used a saved reply, and below 0 when we had to wait.
+time_to_add = 0.0
 
 
 def ask_with_cache(messages):
-    global time_saved
+    global time_to_add
     config = load_config()
     model = config["llm_options"][config["llm"]]["model"]
 
@@ -38,7 +39,7 @@ def ask_with_cache(messages):
 
     if file.exists():
         saved = json.loads(file.read_text(encoding="utf-8"))
-        time_saved += saved["seconds"]
+        time_to_add += saved["seconds"]
         return saved["text"]
 
     text, seconds = ask_and_wait(messages)
@@ -49,7 +50,8 @@ def ask_with_cache(messages):
 
 
 def ask_and_wait(messages):
-    """Ask the LLM. If we asked too often, wait a bit and try again."""
+    """Ask the LLM. If it is busy or the connection drops, wait and try again."""
+    global time_to_add
     for _ in range(MAX_TRIES):
         start = time.perf_counter()
         try:
@@ -57,5 +59,8 @@ def ask_and_wait(messages):
             return text, time.perf_counter() - start
         except RateLimitError:
             print(f"    Too many LLM requests. Waiting {WAIT_SECONDS} seconds...")
-            time.sleep(WAIT_SECONDS)
-    raise RuntimeError("The LLM limit is still reached. Try again later.")
+        except APIConnectionError:
+            print(f"    The connection dropped. Waiting {WAIT_SECONDS} seconds...")
+        time.sleep(WAIT_SECONDS)
+        time_to_add -= time.perf_counter() - start  # do not count the waiting
+    raise RuntimeError("The LLM still does not answer. Try again later.")

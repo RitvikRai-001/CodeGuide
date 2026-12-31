@@ -57,10 +57,10 @@ def get_questions(test):
 
 def score_question(question):
     """Search once and work out every score for this question."""
-    llm_cache.time_saved = 0.0
+    llm_cache.time_to_add = 0.0
     start = time.perf_counter()
     chunks = search(question["question"], limit=CANDIDATES)
-    seconds = time.perf_counter() - start + llm_cache.time_saved
+    seconds = time.perf_counter() - start + llm_cache.time_to_add
 
     spans = question["gold_spans"]
     row = {

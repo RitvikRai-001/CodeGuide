@@ -20,3 +20,17 @@ Rows can be compared only if they use the same golden file.
 | E11_k2 | Hybrid, RRF with k = 2 | 0.649 | 0.885 | 0.546 | 0.561 | 0.792 | 0.11s | Rejected (against E2) |
 | E11_s50 | Hybrid, scores joined 50/50 | 0.628 | 0.875 | 0.572 | 0.589 | 0.787 | 0.12s | Rejected (against E2) |
 | E11_s70 | Hybrid, scores joined 70/30 | 0.667 | 0.887 | 0.562 | 0.571 | 0.766 | 0.12s | Rejected (tie with E2) |
+
+## Badly worded questions
+
+The same table for the 40 dev questions in `evals/golden/vague_v1.yaml`. Do not
+compare these rows with the table above, because the questions are different.
+
+| Version | What changed | Recall@5 | Recall@50 | MRR | nDCG@10 | Coverage@4k | Verdict |
+|---|---|---|---|---|---|---|---|
+| E2 | The version to beat | 0.425 | 0.600 | 0.308 | 0.339 | 0.547 | Best so far |
+| E11_s70 | Hybrid, scores joined 70/30 | 0.400 | 0.600 | 0.313 | 0.348 | 0.586 | Only to explain E7 |
+| E7 | E11_s70 + related words from an LLM | 0.450 | 0.733 | 0.349 | 0.378 | 0.596 | Inconclusive (against E2) |
+
+E7 was not finished on the 87 normal questions. The connection to the LLM
+dropped, and E7 had already missed its target here.
